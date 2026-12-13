@@ -9,7 +9,13 @@
 
 # The Mixed Models Module
 
+<!-- PLUS:BEGIN:BADGES -->
 [![DOI](https://zenodo.org/badge/github/1495461731.svg)](https://doi.org/10.5281/zenodo.25166027)
+[![GitHub release](https://img.shields.io/github/v/release/Senantq/jaspMixedModelsPlus)](https://github.com/Senantq/jaspMixedModelsPlus/releases/latest)
+[![Licence](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue.svg)](https://github.com/Senantq/jaspMixedModelsPlus)
+[![R](https://img.shields.io/badge/language-R-276DC3.svg)](https://www.r-project.org/)
+[![JASP](https://img.shields.io/badge/software-JASP-orange.svg)](https://jasp-stats.org/)
+<!-- PLUS:END:BADGES -->
 
 ## Responsible AI for sustainable research
 
@@ -37,3 +43,48 @@ The functionality is served by several R packages
 - **stanova** — Convenience functions for Bayesian mixed-model specification and ANOVA-like workflows ([stanova on GitHub](https://github.com/bayesstuff/stanova))
 - **rstanarm** — Bayesian regression and mixed-effects models using Stan ([rstanarm on CRAN](https://cran.r-project.org/package=rstanarm))
 - **emmeans** — Estimated marginal means and contrasts ([emmeans on CRAN](https://cran.r-project.org/package=emmeans))
+
+<!-- PLUS:BEGIN:CITATION -->
+## Citing this software
+
+When reporting analyses performed with this software,
+please cite the specific version used to ensure reproducibility.
+
+Current archived release:
+
+> Sénant, Q. (2026). *Mixed Models Plus for JASP*
+> (Version 0.96.7) [Computer software].
+> Zenodo. https://doi.org/10.5281/zenodo.25166028
+
+- Version DOI: [10.5281/zenodo.25166028](https://doi.org/10.5281/zenodo.25166028)
+- Concept DOI: [10.5281/zenodo.25166027](https://doi.org/10.5281/zenodo.25166027)
+
+The concept DOI identifies the software across all releases.
+The version DOI identifies a specific archived release.
+<!-- PLUS:END:CITATION -->
+
+<!-- PLUS:BEGIN:VALIDATION -->
+## Development and scientific validation
+
+This software extends the original open-source JASP modules
+through AI-assisted development.
+
+The additional statistical methods require ongoing verification,
+independent numerical validation and community review.
+
+Researchers should interpret results in accordance with
+the assumptions and limitations of each statistical method.
+
+The original JASP developers and contributors retain credit
+for their respective contributions.
+<!-- PLUS:END:VALIDATION -->
+
+<!-- PLUS:BEGIN:CONTRIBUTIONS -->
+## Contributions and bug reports
+
+Contributions, methodological discussions, independent
+validations and bug reports are welcome.
+
+Please use the [GitHub issue tracker](https://github.com/Senantq/jaspMixedModelsPlus/issues)
+to report problems or suggest improvements.
+<!-- PLUS:END:CONTRIBUTIONS -->

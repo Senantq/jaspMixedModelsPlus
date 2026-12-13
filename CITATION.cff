@@ -6,7 +6,6 @@ authors:
   - family-names: "Sénant"
     given-names: "Quentin"
     affiliation: "Laboratoire de Psychologie et NeuroCognition (LPNC), UMR 5105"
-version: "0.96.7"
 abstract: "An open-source extension of JASP for advanced mixed-effects modelling, glmmTMB, structured and reduced-rank covariance matrices, automatic rank selection and efficient diagnostics."
 keywords:
   - "JASP"
@@ -17,5 +16,8 @@ keywords:
   - "reduced rank"
   - "mixed-effects models"
 license: "GPL-2.0-or-later"
+doi: "10.5281/zenodo.25166028"
+version: "0.96.7"
+date-released: "2026-12-13"
 repository-code: "https://github.com/Senantq/jaspMixedModelsPlus"
-doi: "10.5281/zenodo.25166027"
+url: "https://doi.org/10.5281/zenodo.25166027"
