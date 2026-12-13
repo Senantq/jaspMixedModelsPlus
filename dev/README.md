@@ -23,3 +23,18 @@ Review and pin a commit of [jaspModuleTools](https://github.com/jasp-stats/jaspM
 ## Explicit tests
 
 Native integration: in a configured R environment with jaspTools, run `Rscript --vanilla -e 'jaspTools::setPkgOption("module.dirs", normalizePath(".")); jaspTools::testAll()'`. This is not yet a unified Flatpak test runner.
+
+## Shared distribution toolchain
+
+Both Plus modules reuse a persistent toolchain under
+`JASP-Distribution/tools/`.
+
+The tool library is keyed by the Flatpak environment and the pinned
+jaspModuleTools Git commit. Runtime dependencies remain isolated in
+individual module build workspaces.
+
+The first build installs the toolchain. Subsequent builds reuse it.
+A file lock prevents concurrent builds from modifying the shared library.
+
+Removing this generated tool library forces a fresh toolchain installation.
+It does not remove installed JASP developer modules.
