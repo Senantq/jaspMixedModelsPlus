@@ -25,15 +25,16 @@
 #' - Independence of errors: The errors are uncorrelated with each other after taking the model (i.e., fixed effects and random effects structure) into account.
 #' - Homoscedasticity: The error variance of each predictor is constant across all values of that predictor.
 #' - Distribution of errors: The errors are distributed according to the distributional family.
-#' 
+#'
 #' The analysis uses sum contrast encoding for categorical (nominal and ordinal) predictors (R uses dummy encoding by default). This scheme is used for better interpretability of models with interactions. However, the fixed and random effects estimates will differ from those obtained from R with default settings. We advise using the 'Estimated marginal means' section for obtaining mean estimates at individual factor levels. For comparing the mean estimates, use the contrasts option. To change the contrast encoding for the analysis use Factor contrast dropdown in the Options section.
-#' 
+#'
 #' The analysis uses a long data format.
 #'
 #' @param mmTmbGroupCovariances, mmFastPredictors, mmFastDependence, mmFastOrderMode, mmFastOrderVariable, mmFastMaxLag Covariance by grouping factor, residual plots by predictor and descriptive within-group dependence with optional observation order.
 #' @param mmTmbZIModelTerms,mmTmbDispModelTerms,mmTmbZIIntercept,mmTmbDispIntercept,mmTmbRankCandidates,mmTmbRankValues Drag-and-drop component terms and intercept settings; exhaustive or custom rank candidates.
 #' @param mmTmbCovariance,mmTmbCovBlock,mmTmbRankCriterion,mmTmbRank,mmTmbFolds,mmTmbCVMode,mmTmbRankSeed,mmTmbStarts,mmTmbStart,mmTmbJitter,mmTmbIterations,mmTmbThreads,mmTmbZITerms,mmTmbDispTerms,mmTmbEmmComponent,mmTmbEmmPlot,mmTmbNested,mmTmbBootSamples,mmTmbBootSeed Covariance block, automatic rank selection, optimisers, component formulas, and glmmTMB post-estimation options.
 #' @param mmBackend,mmTmbContrast,mmTmbZI,mmTmbDisp,mmTmbOptimizer,mmTmbWald,mmTmbShowRE,mmFastAll,mmFastVIF,mmFastVariance,mmFastInfluence,mmFastREQQ,mmFastPredictive,mmFastDispersion,mmFastResidualScale,mmFastSimulate,mmFastNSim Estimation engine, glmmTMB components, and optimised conditional diagnostic controls.
+#' @param mmRobustContrast,mmRobustCI Factor coding and coefficient confidence level in the cluster-robust GLM.
 #' @param mmFastAssumptions,mmFastQQ,mmFastResidualFitted,mmFastPITHist,mmFastCalibration,mmFastMaxPoints,mmFastSeed Analytical conditional diagnostic options; point cap and randomisation seed.
 #' @param bootstrapSamples, Number of samples to be used for the parametric bootstrap.
 #' @param dependent, Dependent (response) variable.
@@ -183,6 +184,8 @@ MixedModelsGLMM <- function(
           mmFastOrderVariable = "",
           mmFastMaxLag = 10,
           mmBackend = "lme4",
+          mmRobustContrast = "sum",
+          mmRobustCI = 0.95,
           mmTmbContrast = "sum",
           mmTmbZI = "none",
           mmTmbDisp = "constant",

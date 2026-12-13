@@ -24,6 +24,8 @@
   .setOptions()
 
   if (identical(type, "GLMM")) {
+    if (identical(options$mmBackend, "clusterRobust"))
+      return(.mmPlusRunRobust(jaspResults,dataset,options))
     if (identical(options$mmBackend, "glmmTMB"))
       return(.mmPlusRunTMB(jaspResults, dataset, options))
     if (options$family %in% c("nbinom1", "nbinom2", "beta"))

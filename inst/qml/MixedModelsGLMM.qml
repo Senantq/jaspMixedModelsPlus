@@ -34,11 +34,12 @@ Form {
 
 	id: form
 	property bool useTmb: mmBackend.currentValue === "glmmTMB"
+    property bool useClusterRobust: mmBackend.currentValue === "clusterRobust"
 
 	Formula
 	{
 		lhs: "dependent"
-		rhs: ["fixedEffects", {randomEffects: "randomEffects"}]
+		rhs: form.useClusterRobust ? ["fixedEffects"] : ["fixedEffects", {randomEffects: "randomEffects"}]
 	}
 
 	Group
@@ -50,7 +51,7 @@ Form {
             id: mmBackend
             label: qsTr("Estimation engine")
             indexDefaultValue: 0
-            values: [ { label: "lme4 / afex", value: "lme4" }, { label: "glmmTMB", value: "glmmTMB" } ]
+            values: [ { label: "lme4 / afex", value: "lme4" }, { label: "glmmTMB", value: "glmmTMB" }, { label: qsTr("GLM with cluster-robust SE"), value: "clusterRobust" } ]
         }
         DropDown
 		{
@@ -116,7 +117,7 @@ Form {
 			name:					"link"
 			title:					qsTr("Link"); info: qsTr("Link function that will be used to model the mean parameter of the selected distribution function.")
 			radioButtonsOnSameRow:	true
-			
+
 			RadioButton
 			{
 				label:		qsTr("Logit")
@@ -124,7 +125,7 @@ Form {
 				visible:	(family.familyMap[family.currentValue] || []).includes(value)
 				checked:	family.familyDefault[family.currentValue] == "logit"
 			}
-			
+
 			RadioButton
 			{
 				label:		qsTr("Probit")
@@ -211,7 +212,7 @@ Form {
 			allowedColumns:		["scale"]
 
 			onEnabledChanged: if (!enabled && count > 0) itemDoubleClicked(0)
-			
+
 			property bool active:	family.currentValue == "binomial"
 			onActiveChanged:		if (!active && count > 0) itemDoubleClicked(0)
 		}
@@ -223,11 +224,11 @@ Form {
 			allowedColumns:		["nominal", "scale"]
 			allowTypeChange:	true
 		}
-		
+
 		AssignedVariablesList
 		{
 			name:				"randomVariables"
-			title:				qsTr("Random effects grouping factors"); info: qsTr("Categorical variable(s) specifying clusters of observations (i.e., several observations per level of a random effects grouping factor). These are typically variables, such as participants or items, one wants to generalize over. Factors with very few levels (i.e., fewer than five or six levels) should not be used as random effects grouping factors as the number of levels determines the power of the fixed effects tests (Westfall, Kenny, & Judd, 2014). The random effects structure (i.e., random intercepts, random slopes, and correlations among random effects parameters) can be specified under Model - Random effects. The default random effects structure is the automatically determined 'maximal random effects structure justified by the design' (Barr, Levy, Scheepers, & Tily, 2013).")
+			title: form.useClusterRobust ? qsTr("Cluster identifiers (1 to 4)") : qsTr("Random effects grouping factors"); info: qsTr("Categorical variable(s) specifying clusters of observations (i.e., several observations per level of a random effects grouping factor). These are typically variables, such as participants or items, one wants to generalize over. Factors with very few levels (i.e., fewer than five or six levels) should not be used as random effects grouping factors as the number of levels determines the power of the fixed effects tests (Westfall, Kenny, & Judd, 2014). The random effects structure (i.e., random intercepts, random slopes, and correlations among random effects parameters) can be specified under Model - Random effects. The default random effects structure is the automatically determined 'maximal random effects structure justified by the design' (Barr, Levy, Scheepers, & Tily, 2013).")
 			allowedColumns:		["nominal"]
 		}
 	}
@@ -279,7 +280,8 @@ Form {
 		info: qsTr("The random effects organized by random effects grouping factors. By default, all of the random effects corresponding to the fixed effects are included and JASP internally checks and removes non-estimable random effects. That is, the default corresponds to the maximal random effects structure justified by the design. Unticking the boxes on the left of the variable names removes the random effect from the corresponding random effects grouping factor.")
 		name:				"randomEffects"
 		source:				"randomVariables"
-		visible:			count > 0
+		visible: count > 0 && !form.useClusterRobust
+        enabled: visible
 		property var alwaysAvailable:
 		[
 			{ label:	"Intercept",		value: "Intercept"}
@@ -470,7 +472,17 @@ Form {
     }
 }
 
-	MM.MixedModelsOptions { title: qsTr("Statistics"); allMethodOptions: false; visible: !form.useTmb; enabled: !form.useTmb }
+	MM.MixedModelsOptions { title: qsTr("Statistics"); allMethodOptions: false; visible: !form.useTmb && !form.useClusterRobust; enabled: visible }
+
+    Section {
+        title: qsTr("Cluster-robust inference")
+        visible: form.useClusterRobust
+        enabled: visible
+        info: qsTr("Fits a working GLM without random effects. One to four grouping factors define HC1 sandwich covariance, with cluster-count correction and asymptotic Wald inference. Coefficients need not target the same effects as a GLMM. Use Gaussian identity for a linear mixed-model alternative.")
+        DropDown { name: "mmRobustContrast"; label: qsTr("Factor contrast"); indexDefaultValue: 0
+            values: [ { label: qsTr("Sum"), value: "sum" }, { label: qsTr("Treatment"), value: "treatment" } ] }
+        CIField { name: "mmRobustCI"; label: qsTr("Coefficient confidence interval") }
+    }
 
     Section {
         title: qsTr("Estimation settings")
@@ -493,7 +505,7 @@ Form {
         IntegerField { name: "mmTmbIterations"; label: qsTr("Optimizer iteration budget"); defaultValue: 1000; min: 10; max: 2147483647 }
         IntegerField { name: "mmTmbThreads"; label: qsTr("Likelihood threads (non-RR models)"); defaultValue: 1; min: 1; max: 128; enabled: mmTmbCovariance.currentValue !== "rr" }
 
-    
+
         Group {
             title: qsTr("Reduced-rank initialisation")
             visible: form.useTmb
@@ -504,7 +516,7 @@ Form {
             }
             DoubleField { name: "mmTmbJitter"; label: qsTr("Initialisation jitter SD"); defaultValue: 0; min: 0; max: 10; decimals: 3; enabled: mmTmbStart.currentValue === "res" }
             IntegerField { name: "mmTmbStarts"; label: qsTr("Initialisations per rank"); defaultValue: 1; min: 1; max: 100; enabled: mmTmbStart.currentValue === "res" }
-        
+
             IntegerField { name: "mmTmbRankSeed"; label: qsTr("Rank selection seed"); defaultValue: 42; min: 0; max: 2147483647 }
         }
 }
@@ -539,7 +551,7 @@ Form {
         CheckBox { name: "mmTmbEmmPlot"; label: qsTr("Plot estimated marginal means") }
 
     }
-	MM.MixedModelsPlots { visible: !form.useTmb; enabled: !form.useTmb }
+	MM.MixedModelsPlots { visible: !form.useTmb && !form.useClusterRobust; enabled: visible }
 
 	Section
 	{
@@ -598,7 +610,7 @@ Form {
 				name:		"marginalMeansComparisonWith"
 			}
 		}
-		
+
 		CheckBox
 		{
 			name: "marginalMeansResponse"
@@ -689,7 +701,7 @@ Form {
 		}
 
 		DoubleField
-		{ 
+		{
 			id:				trendsSD
 			name:			"trendsSd"
 			label:			qsTr("SD factor covariates"); info: qsTr("Specifies the 'levels' of continuous variables (expressed in standard deviations) over which the conditional slopes are computed.")
@@ -752,6 +764,8 @@ Form {
 
     Section {
         title: qsTr("Assumption checks")
+        visible: !form.useClusterRobust
+        enabled: visible
         info: qsTr("Analytical checks use the fitted conditional model without refitting. Optional simulation references condition on fitted random effects and parameters; they are not refitted bootstrap tests.")
         expanded: false
         CheckBox { name: "mmFastAll"; id: mmFastAll; label: qsTr("All applicable diagnostics") }

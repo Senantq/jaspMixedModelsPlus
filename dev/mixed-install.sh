@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Independent Flatpak library; no statistical tests or benchmarks.
 set -euo pipefail
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/build-resources.sh"
 SOURCE="$(realpath -e "${1:?Usage: bash install-mixed-rank-flatpak.sh SOURCE [WORKSPACE]}")"
 # Keep the already configured developer library; do not create a new workspace.
 WORKSPACE="${2:-$HOME/Desktop/JASP-MixedModels-Development}"
@@ -42,7 +43,7 @@ run_r() {
   flatpak run --branch="${JASP_FLATPAK_BRANCH:-beta}" --devel \
     --env=R_LIBS="$1" --env=R_LIBS_USER="$1" --env=R_LIBS_SITE="" \
     --env=R_MAKEVARS_USER=/dev/null --env=RENV_CONFIG_AUTOLOADER_ENABLED=false \
-    --env=MAKEFLAGS="-j${JASP_JOBS:-1}" --env=JASP_TMB_REPO="${JASP_TMB_REPO:-https://cloud.r-project.org}" \
+    --env=MAKEFLAGS="$MAKEFLAGS" --env=RENV_CONFIG_INSTALL_JOBS="$JASP_PACKAGE_JOBS" --env=CMAKE_BUILD_PARALLEL_LEVEL="$JASP_MAKE_JOBS" --env=JASP_PACKAGE_JOBS="$JASP_PACKAGE_JOBS" --env=JASP_MAKE_JOBS="$JASP_MAKE_JOBS" --env=OMP_NUM_THREADS=1 --env=OMP_THREAD_LIMIT=1 --env=OPENBLAS_NUM_THREADS=1 --env=MKL_NUM_THREADS=1 --env=BLIS_NUM_THREADS=1 --env=JASP_TMB_REPO="${JASP_TMB_REPO:-https://cloud.r-project.org}" \
     --env=JASP_JOBS="${JASP_JOBS:-1}" --command=/app/lib64/R/bin/Rscript \
     org.jaspstats.JASP "${@:2}"
 }
@@ -50,8 +51,8 @@ run_r "$EXTRA:$LIB" --vanilla - "$EXTRA" "$LIB" <<'RS'
 a <- commandArgs(TRUE)
 .libPaths(c(a[1],a[2],.Library),include.site=FALSE)
 stopifnot(startsWith(R.home(),'/app/'))
-options(repos=c(CRAN=Sys.getenv('JASP_TMB_REPO')),Ncpus=max(1L,as.integer(Sys.getenv('JASP_JOBS','1'))))
-for (p in c('glmmTMB','car')) {
+options(repos=c(CRAN=Sys.getenv('JASP_TMB_REPO')),Ncpus=as.integer(Sys.getenv('JASP_PACKAGE_JOBS','1')),renv.config.install.jobs=as.integer(Sys.getenv('JASP_PACKAGE_JOBS','1')))
+for (p in c('glmmTMB','car','lmerTest','sandwich')) {
   if (!requireNamespace(p,quietly=TRUE)) {
     if (dir.exists(file.path(a[2],p))) stop(p,' is installed in JASP but cannot be loaded; do not replace its shared binary silently.')
     install.packages(p,lib=a[1],dependencies=NA,type='source')

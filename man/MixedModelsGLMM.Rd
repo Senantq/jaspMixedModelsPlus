@@ -43,6 +43,8 @@ MixedModelsGLMM(
   mmFastOrderVariable = "",
   mmFastMaxLag = 10,
   mmBackend = "lme4",
+  mmRobustContrast = "sum",
+  mmRobustCI = 0.95,
   mmTmbContrast = "sum",
   mmTmbZI = "none",
   mmTmbDisp = "constant",
@@ -135,6 +137,8 @@ MixedModelsGLMM(
 \item{mmTmbZIModelTerms, mmTmbDispModelTerms, mmTmbZIIntercept, mmTmbDispIntercept, mmTmbRankCandidates, mmTmbRankValues}{Component terms and intercept settings; exhaustive or custom rank candidates.}
 
 \item{mmTmbCovariance, mmTmbCovBlock, mmTmbRankCriterion, mmTmbRank, mmTmbFolds, mmTmbCVMode, mmTmbRankSeed, mmTmbStarts, mmTmbStart, mmTmbJitter, mmTmbIterations, mmTmbThreads, mmTmbZITerms, mmTmbDispTerms, mmTmbEmmComponent, mmTmbEmmPlot, mmTmbNested, mmTmbBootSamples, mmTmbBootSeed}{Covariance block, automatic rank selection, optimisers, component formulas and post-estimation controls.}
+
+\item{mmRobustContrast, mmRobustCI}{Factor coding and coefficient confidence level in the cluster-robust GLM.}
 
 \item{mmBackend, mmTmbContrast, mmTmbZI, mmTmbDisp, mmTmbOptimizer, mmTmbWald, mmTmbShowRE, mmFastAll, mmFastVIF, mmFastVariance, mmFastInfluence, mmFastREQQ, mmFastPredictive, mmFastDispersion, mmFastResidualScale, mmFastSimulate, mmFastNSim}{Estimation engine, glmmTMB components, and optimised conditional diagnostic controls.}
 

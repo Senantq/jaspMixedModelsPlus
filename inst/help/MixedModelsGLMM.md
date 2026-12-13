@@ -28,7 +28,7 @@ The analysis uses a long data format.
 #### Link
   - Link function that will be used to model the mean parameter of the selected distribution function.
 
-#### Run Analysis 
+#### Run Analysis
 Press the button to run the analysis. Model relevant changes in the settings will not be applied until the button is pressed.
 
 
@@ -41,25 +41,25 @@ Press the button to run the analysis. Model relevant changes in the settings wil
     - VS-MPR: Vovk-Sellke Maximum p-ratio (needs to be selected in `Options` section).
 
 ### Model
-- Components and model terms: 
-    - Model components: All the fixed effects variables that can be included in the model. 
+- Components and model terms:
+    - Model components: All the fixed effects variables that can be included in the model.
     - Fixed effects: The independent variables in the model. By default, all the main effects of the specified independent variables and their interactions are included in the model. To include interactions, click multiple variables (e.g., by holding the ctrl/cmd button on your keyboard while clicking) and drag those into the `Fixed effects` box.
     - Random effects: The random effects organized by random effects grouping factors. By default, all of the random effects corresponding to the fixed effects are included and JASP internally checks and removes non-estimable random effects. That is, the default corresponds to the "maximal random effects structure justified by the design" (Barr, Levy, Scheepers, & Tily, 2013). Unticking the boxes on the left of the variable names removes the random effect from corresponding random effects grouping factor.
-     - Correlations: Whether the correlations between the random effects parameters within each random effects grouping factor should be estimated. 
+     - Correlations: Whether the correlations between the random effects parameters within each random effects grouping factor should be estimated.
 
 
 ### Options
-- Sum of Squares: There are different types of the sum of squares. The choice of the type is important when there are multiple factors and when the data are unbalanced. In an unbalanced design, the different levels of the independent variable do not contain an equal number of observations (e.g., one group contains more observations than another group). In this scenario, the sum of squares type can influence the results. 
+- Sum of Squares: There are different types of the sum of squares. The choice of the type is important when there are multiple factors and when the data are unbalanced. In an unbalanced design, the different levels of the independent variable do not contain an equal number of observations (e.g., one group contains more observations than another group). In this scenario, the sum of squares type can influence the results.
   - Type II: Hierarchical/partially sequential sum of squares. It is the reduction of error when each factor is added to the model that includes all the other factors, except the factors where the added factor is a part of, such as interactions containing that factor. Langsrud (2003) advises to apply this type for an ANOVA with unbalanced data.
   - Type III: Partial sum of squares. It is the reduction of error when each factor is added to the model that includes all the other factors, including interactions with this factor. This type is often selected, because it takes interactions into account (Langsrud, 2003). This type is selected by default and recommended for designs in which the imbalance is not a consequence of imbalance in the population, but random.
 - Test method: Methods for obtaining p-values for the ANOVA summary.
   - No. samples: Number of samples for the parametric bootstrap.
-- Factor contrast: Specifies factor encoding for categorical variables. 
+- Factor contrast: Specifies factor encoding for categorical variables.
 - Repeatability: Gives the option to set a seed for your analysis. Setting a seed will exclude random processes influencing an analysis. Affects only parametric bootstrap and jitter in plots.
 - Test intercept: Whether the model intercept should be tested.
 - Fixed effects estimates: Shows the estimated fixed effect coefficients.
 - Variance/correlation estimates: Shows the estimated residual variances and variances/correlations of random effects coefficients.
-- Vovk-Selke maximum p-ratio: The bound 1/(-e p log(p)) is derived from the shape of the p-value distribution. Under the null hypothesis (H<sub>0</sub>) it is uniform (0,1), and under the alternative (H<sub>1</sub>) it is decreasing in p, e.g., a beta (α, 1) distribution, where 0 < α < 1. The Vovk-Sellke MPR is obtained by choosing the shape α of the distribution under H1 such that the obtained p-value is maximally diagnostic. The value is then the ratio of the densities at point p under H<sub>0</sub> and H<sub>1</sub>. For example, if the two-sided p-value equals .05, the Vovk-Sellke MPR equals 2.46, indicating that this p-value is at most 2.46 times more likely to occur under H1 than under H<sub>0</sub>. More information can be found in this <a href="https://jasp-stats.org/2017/06/12/mysterious-vs-mpr/">blogpost</a>. 
+- Vovk-Selke maximum p-ratio: The bound 1/(-e p log(p)) is derived from the shape of the p-value distribution. Under the null hypothesis (H<sub>0</sub>) it is uniform (0,1), and under the alternative (H<sub>1</sub>) it is decreasing in p, e.g., a beta (α, 1) distribution, where 0 < α < 1. The Vovk-Sellke MPR is obtained by choosing the shape α of the distribution under H1 such that the obtained p-value is maximally diagnostic. The value is then the ratio of the densities at point p under H<sub>0</sub> and H<sub>1</sub>. For example, if the two-sided p-value equals .05, the Vovk-Sellke MPR equals 2.46, indicating that this p-value is at most 2.46 times more likely to occur under H1 than under H<sub>0</sub>. More information can be found in this <a href="https://jasp-stats.org/2017/06/12/mysterious-vs-mpr/">blogpost</a>.
 
 
 ### Plots
@@ -106,10 +106,10 @@ Press the button to run the analysis. Model relevant changes in the settings wil
   - Scheffe: Adjusting significance levels in a linear regression, to account for multiple comparisons. This method is considered to be quite conservative.
   - Tukey: Compare all possible pairs of group means. This correction can be used when the groups of the independent variable have an equal sample size and variance.
   - None: No adjustment is conducted.
-  - Bonferroni: This correction is considered conservative. The risk of Type I error is reduced, however the statistical power decreases as well. 
+  - Bonferroni: This correction is considered conservative. The risk of Type I error is reduced, however the statistical power decreases as well.
   - Hommel: TODO: add some text?
-- Contrasts: A table created by checking `Specify contrasts` checkbox. 
-  - The first column contains indices of rows corresponding to the estimated marginal means output table. 
+- Contrasts: A table created by checking `Specify contrasts` checkbox.
+  - The first column contains indices of rows corresponding to the estimated marginal means output table.
   - Columns with variable names contain the combinations of variables level for each estimated marginal mean.
   - Columns named Contrast `x` are used for specifying the contrasts. To set a contrast between two marginal means, enter -1 and 1 to the corresponding rows. Interactions can be tested by specifying differences between the changes in marginal means of one variable across levels of another variable.
 
@@ -132,10 +132,10 @@ Press the button to run the analysis. Model relevant changes in the settings wil
   - Scheffe: Adjusting significance levels in a linear regression, to account for multiple comparisons. This method is considered to be quite conservative.
   - Tukey: Compare all possible pairs of group means. This correction can be used when the groups of the independent variable have an equal sample size and variance.
   - None: No adjustment is conducted.
-  - Bonferroni: This correction is considered conservative. The risk of Type I error is reduced, however the statistical power decreases as well. 
+  - Bonferroni: This correction is considered conservative. The risk of Type I error is reduced, however the statistical power decreases as well.
   - Hommel: TODO: add some text?
-- Contrasts: A table created by checking `Specify contrasts` checkbox. 
-  - The first column contains indices of rows corresponding to the estimated conditional slopes output table. 
+- Contrasts: A table created by checking `Specify contrasts` checkbox.
+  - The first column contains indices of rows corresponding to the estimated conditional slopes output table.
   - Columns with variable names contain the combinations of variables level for each estimated conditional slope.
   - Columns named Contrast `x` are used for specifying the contrasts. To set a contrast between two conditional slopes, enter -1 and 1 to the corresponding rows. Interactions can be tested by specifying differences between the changes in conditional slopes of one variable across levels of another variable.
 
@@ -211,3 +211,118 @@ The dependence table computes the descriptive Pearson correlation over all direc
 The quantile Q-Q plot always uses a normal reference. All applicable diagnostics omits the redundant legacy PIT histogram and standalone dispersion output; dispersion is reported in the assumption summary. The multicollinearity table includes the reciprocal VIF-equivalent instead of repeating the same information as a plot. For multi-degree-of-freedom terms this reciprocal is a descriptive transformed GVIF, not the conventional single-coefficient tolerance.
 
 Family menus are filtered by fitting engine. The menus expose only supported component modes; incompatible saved or scripted specifications remain subject to model validation. The default engine remains lme4/afex.
+
+## Mixed Models Plus — extended user guide (English)
+
+### 1. Select the estimation engine
+
+Start with the scientific design rather than a convergence result. Use **lme4 / afex** for the original JASP workflow. Use **glmmTMB** for additional response families, covariance structures, zero components and dispersion models. Use **GLM with cluster-robust SE** when the primary objective is inference on a suitable working mean model rather than estimating random-effect variances or predicting specific clusters. The latter is a separate frequentist method: it does not fit random effects. It is not selected automatically when a GLMM fails.
+
+Use long-format data, with one response per row. Assign the response, fixed-effect predictors and grouping identifiers. A participant-by-stimulus experiment can include both crossed grouping factors. Ensure nested identifiers uniquely identify each lower-level unit. Select the family and link before fitting; Gaussian identity also provides access to the robust alternative to a linear mixed model. The robust GLM engine supports Gaussian, Bernoulli, aggregated binomial, Poisson, Gamma and inverse Gaussian. NB1, NB2, Beta, hurdle and zero-inflated models remain glmmTMB-specific in this interface. For aggregated binomial models in Mixed Models Plus, whole-number responses are interpreted as success counts; other responses must represent valid success proportions. Specify positive integer trial counts.
+
+### 2. Specify fixed and random effects
+
+In **Model**, specify effects and interactions of scientific interest. The mean model contains a linear predictor and inverse link. The mixed model additionally conditions on latent random coefficients. Random intercepts represent cluster-specific shifts; random slopes represent cluster-specific changes in a predictor's effect. Correlated random-effect coefficients have a joint covariance matrix. Contrast coding changes the interpretation of individual coefficients and coefficient-block tests.
+
+For glmmTMB, select the covariance for each grouping factor. An unstructured covariance estimates all variances and correlations. A diagonal covariance removes correlations; a homogeneous diagonal covariance additionally imposes equal variances. Compound symmetry imposes a common dependence pattern. AR(1) and Toeplitz structures require a meaningful, ordered random-effect design; the order of the encoded coefficients matters. These structures are constraints on random coefficients, not automatically a residual-time-series model. Use appropriate coding and justify the structure.
+
+### 3. Reduced-rank covariance and rank selection
+
+A rank-d covariance for q random coefficients has the form `Lambda Lambda'`, where Lambda has q rows and d columns. It restricts covariance to a lower-dimensional space. With identifying constraints, the loading parameter count is `q*d - d*(d-1)/2`, compared with `q*(q+1)/2` for an unstructured q-by-q covariance. The rank concerns the actual encoded random-effect design dimension, not simply the number of predictor names. Rank q can represent full-rank covariance; rank reduction is not regularisation of the fixed coefficients.
+
+Select a grouping factor and reduced-rank covariance. You can set a manual rank, search all ranks 1 to q, or provide custom integers and inclusive ranges (e.g. `1,3,5:8`). Automatic selection supports AIC, BIC and cross-validation. At present, only one grouping factor can undergo automatic rank selection at a time. Other blocks retain their specified structures. The candidate table reports criteria, convergence and failures; only eligible converged fits enter selection. A lower AIC/BIC is preferred among comparable likelihoods. Cross-validation reuses identical splits across ranks and pools held-out RMSE. Holding out complete groups predicts new groups with random effects set to zero; holding out within groups uses random effects estimated from training observations. Neither procedure integrates over the latent distribution. Do not treat rank-selected inference as if the rank had been specified a priori.
+
+### 4. Troubleshoot difficult fits
+
+Inspect the optimiser exit code, the Hessian, finite log likelihood, parameter boundaries and data support. An optimiser code of zero is necessary but does not establish a reliable fit. Check the number of clusters, within-cluster predictor variation, sparse cells, separation, scaling of continuous predictors and redundant random coefficients. Simplify the random-effects structure only with a defensible rationale. A diagonal or lower-rank covariance may reduce dimensionality. Alternative optimisers and residual-based multiple initialisations may locate a more stable solution; compare objective values and convergence checks. Increase iteration limits when the optimiser has reached its budget rather than when the model is unidentified. Reduced-rank fitting uses one likelihood thread in the current implementation.
+
+For glmmTMB, additional zero and dispersion components can use separate predictor terms and intercepts. A point mass at zero for hurdle Gamma has a different interpretation from the Gamma positive component. Model the dispersion only when the selected family supports it. A zero component or dispersion model changes the data-generating assumptions; do not add one solely to improve a p-value. Report the chosen family, link, component formulas, covariance structure, rank selection criterion and optimiser.
+
+### 5. Alternative: one- or multi-way cluster-robust GLM
+
+Select **GLM with cluster-robust SE** in **Estimation engine**. Keep the scientifically justified fixed effects and assign one to four group identifiers to **Cluster identifiers (1 to 4)**. Random-effect controls are hidden: no random intercept, slope, covariance, dispersion submodel or zero-inflation component is fitted in this mode. The coefficient confidence level and factor contrasts can be selected in **Cluster-robust inference**. Group identifiers are used only for covariance estimation. Use Regression Plus when you need its independent cluster selector, other GLM diagnostics or normative assessment.
+
+The engine fits a standard GLM and uses `sandwich::vcovCL(type = "HC1", cadjust = TRUE, fix = FALSE, multi0 = FALSE)`. For crossed participant and stimulus clustering, the covariance combines participant and stimulus contributions and subtracts intersection contributions. It is not equivalent to clustering only on a combined participant–stimulus identifier. The number of intersections grows exponentially; this interface permits at most four dimensions. All cluster identifiers are aligned to the complete fitted observations. The results show the number of observations, omitted rows and number of clusters in each dimension. For Bernoulli data the success category is reported.
+
+The output includes coefficients, robust standard errors, normal-reference z tests, Wald confidence intervals and joint chi-square Wald tests of coefficient blocks. The latter condition on the other design columns and depend on coding and interactions. They are not likelihood-ratio tests or universally equivalent to a particular ANOVA sum-of-squares type. Singular blocks cannot be tested. Estimated marginal means, custom or pairwise contrasts and trends use the robust covariance and asymptotic reference distributions. For response-scale differences, the reference grid is transformed with the delta method. The robust mode does not produce random-effect outputs, mixed-model plots or conditional mixed-model diagnostics.
+
+The covariance estimator assumes sufficient independent units in each clustering dimension and no residual dependence beyond the specified grouping relationships. HC1 and the cluster-count adjustment do not resolve few-cluster inference. The module flags dimensions with fewer than 30 clusters as a heuristic. Large cluster imbalance can cause unreliable inference even above that value. It refuses indefinite covariance estimates and non-positive variances rather than silently clipping eigenvalues. A GLM that fails to converge, is rank-deficient or shows extreme fitted binomial probabilities also needs investigation. The new engine may therefore still report a fitting or covariance error.
+
+Cluster-robust inference changes the covariance of the coefficient estimates, not the working mean model. It does not estimate individual random effects, variance components, intraclass correlations or cluster-specific predictions. With a nonlinear link, population-level and conditional coefficients can differ. This is most appropriate when random effects are mainly nuisance parameters and the specified working mean is scientifically meaningful. It cannot correct omitted-variable bias or an inappropriate mean model. When the number of clusters is small, consider design-appropriate small-sample methods (e.g. CR2/Satterthwaite for supported one-way models) or specialist multiway procedures; those are not implemented by this mode.
+
+### 6. Diagnostics for the mixed-model engines
+
+**Assumption checks** uses fitted conditional means and variances. Quantile residuals compare the fitted conditional distribution with the observation; a randomised PIT is used for discrete responses. The Q–Q normal reference is approximate after parameter and random-effect estimation. Residuals versus fitted values and predictors help identify systematic patterns. The scale-location check uses family-specific Pearson residuals. VIF/GVIF assess fixed-effect collinearity. Working influence is a computational approximation, not an exact case-deletion refit. Random-effect Q–Q plots show estimated modes affected by shrinkage and are descriptive rather than formal normality tests.
+
+The optional conditional simulations reuse one stream of draws without refitting. They provide pointwise plug-in references and do not fully account for parameter uncertainty. The maximum display-point control affects the plot, not the diagnostic sample. Residual dependence summarises pairs within each grouping factor separately. Ordered correlations use only meaningful observation order and within-group pairs; a lag counts positions, not elapsed time. These are descriptive correlations, not a residual ICC or a formal independence test.
+
+### 7. Reporting example
+
+If a scientifically justified mixed model remains unstable after investigating data support and covariance specification, report that fact and state which estimand the alternative targets. For example: “We fitted a Gamma GLM with a log link for the prespecified mean model. To account for dependence within participants and stimuli, we used HC1 multiway cluster-robust covariance and asymptotic Wald inference. We report the number of clusters in both dimensions, coefficient estimates and 95% confidence intervals.” Report the convergence limitation and distinguish any sensitivity GLMM from the primary working GLM.
+
+### Further reading
+
+- Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2011). Robust inference with multiway clustering. *Journal of Business & Economic Statistics*, 29(2), 238–249. https://doi.org/10.1198/jbes.2010.07136
+- Zeileis, A., Köll, S., & Graham, N. (2020). Various versatile variances: An object-oriented implementation of clustered covariances in R. *Journal of Statistical Software*, 95(1). https://doi.org/10.18637/jss.v095.i01
+- glmmTMB covariance structures: https://glmmtmb.github.io/glmmTMB/articles/covstruct.html
+- sandwich covariance reference: https://sandwich.r-forge.r-project.org/reference/vcovCL.html
+
+
+---
+
+## Mixed Models Plus — guide utilisateur en français
+
+Ce guide présente les fonctionnalités étendues de l'analyse **Modèles linéaires mixtes généralisés**. Les intitulés anglais renvoient à l'interface actuelle.
+
+### 1. Choisir le moteur d'estimation
+
+Partez du plan expérimental et de la question scientifique. Utilisez **lme4 / afex** pour le fonctionnement d'origine de JASP. Utilisez **glmmTMB** pour les familles supplémentaires, les structures de covariance, les composantes de zéros et les modèles de dispersion. L'option **GLM with cluster-robust SE** propose une méthode fréquentiste distincte lorsque l'objectif principal porte sur les coefficients d'un modèle de moyenne pertinent plutôt que sur les variances des effets aléatoires ou la prédiction propre à un groupe. Cette option ajuste un GLM sans effets aléatoires. Le module ne l'active pas automatiquement à la suite d'un échec de convergence.
+
+Organisez les données au format long, avec une réponse par ligne. Assignez la variable dépendante, les prédicteurs et les facteurs de groupement. Dans une expérience participant–stimulus, vous pouvez sélectionner ces deux facteurs croisés. Veillez à ce que les identifiants imbriqués désignent chaque unité de façon unique. Choisissez la famille de distribution et le lien avant l'estimation. Le moteur robuste prend en charge les familles gaussienne, Bernoulli, binomiale agrégée, Poisson, Gamma et gaussienne inverse. Le lien identité avec la famille gaussienne permet d'accéder à l'alternative robuste aux modèles linéaires mixtes. Les familles NB1, NB2 et Beta ainsi que les modèles à inflation de zéros ou hurdle restent propres à glmmTMB dans cette interface. Pour une réponse binomiale agrégée dans Mixed Models Plus, des valeurs toutes entières sont traitées comme des nombres de succès ; les autres valeurs doivent correspondre à des proportions valides. Spécifiez des nombres d'essais entiers strictement positifs.
+
+### 2. Définir les effets fixes et aléatoires
+
+Dans **Model**, spécifiez les effets et interactions d'intérêt scientifique. Le modèle de moyenne repose sur un prédicteur linéaire et une fonction de lien inverse. Le modèle mixte conditionne également les prédictions aux coefficients aléatoires latents. Les intercepts aléatoires représentent des décalages propres aux groupes. Les pentes aléatoires représentent des variations intergroupes de l'effet d'un prédicteur. Des coefficients aléatoires corrélés suivent une covariance jointe. Le codage des facteurs modifie l'interprétation des coefficients et des tests portant sur les blocs de coefficients.
+
+Avec glmmTMB, sélectionnez la covariance de chaque facteur de groupement. Une covariance non structurée estime l'ensemble des variances et corrélations. Une covariance diagonale supprime les corrélations ; la variante diagonale homogène contraint également les variances à être égales. La symétrie composée impose une structure de dépendance commune. Les structures AR(1) et Toeplitz supposent un ordre pertinent des coefficients aléatoires ; vérifiez l'ordre du codage. Elles structurent la covariance des coefficients aléatoires et ne constituent pas automatiquement un modèle temporel des résidus. Justifiez le codage et la structure retenue.
+
+### 3. Covariance de rang réduit et choix du rang
+
+Une covariance de rang d pour q coefficients aléatoires s'écrit `Lambda Lambda'`, avec une matrice de charges Lambda de dimension q par d. Le modèle restreint ainsi la covariance à un espace de plus faible dimension. Avec les contraintes d'identification, le nombre de paramètres de charge vaut `q*d - d*(d-1)/2`, contre `q*(q+1)/2` pour une covariance non structurée q par q. Le rang porte sur la dimension effective de la matrice de plan des effets aléatoires, non sur le nombre de noms de prédicteurs. Le rang q peut représenter une covariance de plein rang. La réduction de rang ne constitue pas une régularisation des effets fixes.
+
+Sélectionnez un facteur de groupement et la covariance de rang réduit. Vous pouvez imposer le rang, explorer tous les rangs de 1 à q ou spécifier une liste de valeurs et d'intervalles inclusifs, par exemple `1,3,5:8`. Les critères de sélection automatique sont l'AIC, le BIC et la validation croisée. L'interface permet actuellement une sélection automatique du rang pour un seul facteur de groupement à la fois. Les autres blocs conservent leurs structures spécifiées. Le tableau indique les critères, la convergence et les échecs. Seuls les modèles convergents admissibles participent à la sélection. Un AIC/BIC inférieur est préférable entre vraisemblances comparables. La validation croisée utilise les mêmes plis pour tous les rangs et calcule une RMSE agrégée sur les observations retenues. Retenir des groupes entiers conduit à prédire de nouveaux groupes avec des effets aléatoires fixés à zéro ; retenir des observations au sein des groupes utilise les effets estimés sur les observations d'entraînement. Ces méthodes n'intègrent pas la distribution latente des effets aléatoires. L'inférence après sélection du rang reste conditionnelle au choix effectué.
+
+### 4. Que faire lorsque le modèle converge difficilement ?
+
+Examinez le code de sortie de l'optimiseur, la Hessienne, la vraisemblance finie, les paramètres en frontière et le support de la réponse. Un code de convergence nul ne garantit pas un ajustement fiable. Vérifiez le nombre de groupes, la variabilité des prédicteurs au sein des groupes, les cellules rares, la séparation, l'échelle des prédicteurs continus et les coefficients aléatoires redondants. Simplifiez les effets aléatoires avec une justification méthodologique. Une covariance diagonale ou de rang réduit peut diminuer la dimension du problème. D'autres optimiseurs ou plusieurs initialisations fondées sur les résidus peuvent aider à trouver une solution plus stable. Comparez alors les valeurs de la fonction objectif et les diagnostics de convergence. Augmentez le nombre maximal d'itérations lorsque le budget est atteint, plutôt que pour pallier un défaut d'identification. L'estimation de rang réduit utilise actuellement un seul thread de vraisemblance.
+
+Avec glmmTMB, les composantes de zéros et de dispersion peuvent inclure leurs propres termes explicatifs et intercepts. La masse de probabilité en zéro d'un modèle Gamma hurdle diffère de la composante Gamma des valeurs positives. Modélisez la dispersion uniquement pour les familles compatibles et lorsque cela répond à une hypothèse pertinente. L'ajout d'une composante modifie les hypothèses distributionnelles. Rapportez la famille, le lien, les formules des composantes, la covariance, le critère de sélection du rang et l'optimiseur.
+
+### 5. Alternative : GLM avec covariance robuste à un ou plusieurs facteurs de groupement
+
+Sélectionnez **GLM with cluster-robust SE** dans le menu **Estimation engine**. Conservez les effets fixes justifiés et placez les identifiants dans **Cluster identifiers (1 to 4)**. Les contrôles propres aux effets aléatoires sont masqués. Ce mode ajuste un GLM sans intercept ni pente aléatoires, sans covariance aléatoire, sans sous-modèle de dispersion et sans composante d'inflation de zéros. Le codage des facteurs et le niveau de confiance des coefficients sont disponibles dans **Cluster-robust inference**. Les identifiants servent uniquement à l'estimation de la covariance robuste. Utilisez Regression Plus lorsque vous avez besoin de son sélecteur de clusters indépendant, de ses diagnostics GLM ou de l'étalonnage.
+
+Le moteur ajuste un GLM classique, puis utilise `sandwich::vcovCL(type = "HC1", cadjust = TRUE, fix = FALSE, multi0 = FALSE)`. Dans un plan croisant participants et stimuli, il additionne les contributions de covariance relatives aux participants et aux stimuli, puis soustrait celle de leurs intersections. Cette méthode diffère d'une correction portant uniquement sur un identifiant combiné participant–stimulus. Le nombre d'intersections augmente exponentiellement ; l'interface limite donc la sélection à quatre dimensions. Les identifiants sont alignés sur les observations complètes effectivement utilisées. Le tableau affiche le nombre d'observations, les lignes exclues et le nombre de clusters dans chaque dimension. Pour une réponse de Bernoulli, le tableau indique la catégorie de succès.
+
+Le module affiche les coefficients, les erreurs standards robustes, les tests de Wald z, les intervalles de confiance de Wald et les tests conjoints du khi-deux portant sur les blocs de coefficients. Ces tests conditionnent sur les autres colonnes du modèle ; leur interprétation dépend du codage et des interactions. Il ne s'agit pas de tests du rapport de vraisemblance ni de tests universellement équivalents à un type particulier de sommes de carrés d'ANOVA. Les blocs singuliers ne font pas l'objet d'un test. Les moyennes marginales estimées, les contrastes et les pentes utilisent la covariance robuste et des références asymptotiques. Pour des différences sur l'échelle de réponse, la grille est transformée à l'aide de la méthode delta. Le moteur robuste ne produit pas d'estimations des effets aléatoires, de graphiques mixtes ni de diagnostics conditionnels du GLMM.
+
+L'estimateur suppose un nombre suffisant d'unités indépendantes dans chaque dimension de groupement et l'absence de dépendance supplémentaire non prise en compte. HC1 et la correction du nombre de clusters ne résolvent pas le problème des petits nombres de clusters. Le module signale une dimension comportant moins de 30 clusters : ce seuil est une convention d'alerte. Des effectifs de groupe déséquilibrés peuvent rendre l'inférence peu fiable au-delà de ce seuil. Une covariance indéfinie ou des variances non positives empêchent l'inférence ; le module ne corrige pas silencieusement les valeurs propres. Un GLM non convergent, de rang déficient ou présentant des probabilités binomiales ajustées extrêmes nécessite également un examen. Le moteur peut donc encore renvoyer une erreur d'ajustement ou de covariance.
+
+La covariance robuste modifie l'incertitude des coefficients, pas le modèle de moyenne de travail. Elle n'estime ni effets aléatoires individuels, ni composantes de variance, ni ICC, ni prédictions propres à un groupe. Avec un lien non linéaire, les coefficients d'un modèle sans effets aléatoires peuvent différer des coefficients conditionnels du GLMM. Cette alternative est surtout pertinente lorsque les effets aléatoires constituent des paramètres de nuisance et que le modèle de moyenne reste pertinent scientifiquement. Elle ne corrige pas un biais dû à des variables omises ou à une moyenne mal spécifiée. Avec peu de clusters, envisagez des méthodes adaptées aux petits échantillons (par exemple CR2/Satterthwaite pour certains modèles à une dimension) ou des méthodes multi-dimensionnelles spécialisées ; ce moteur ne les implémente pas.
+
+### 6. Diagnostics des moteurs mixtes
+
+La section **Assumption checks** utilise les moyennes et variances conditionnelles ajustées. Les résidus quantiles comparent la distribution conditionnelle et l'observation ; le PIT des réponses discrètes est randomisé. La référence normale du graphique Q-Q reste approximative après estimation des paramètres et des effets aléatoires. Les résidus en fonction des valeurs ajustées et des prédicteurs révèlent d'éventuels motifs systématiques. Les résidus de Pearson utilisent la variance propre à la famille. Les VIF/GVIF décrivent la colinéarité des effets fixes. L'influence de travail constitue une approximation calculatoire, non un réajustement exact après retrait de chaque observation. Les graphiques Q-Q des effets aléatoires décrivent des modes estimés soumis à la rétraction ; ils ne constituent pas des tests formels de normalité.
+
+Les simulations conditionnelles facultatives réutilisent un même ensemble de tirages sans réajuster les modèles. Elles fournissent des références ponctuelles à paramètres fixés et ne tiennent pas pleinement compte de l'incertitude d'estimation. Le nombre maximal de points affichés modifie seulement la représentation graphique. Les diagnostics de dépendance calculent des corrélations entre observations d'un même groupe, séparément pour chaque facteur. Les corrélations retardées nécessitent un ordre pertinent et se calculent au sein des groupes. Le retard désigne des positions, pas des durées physiques. Ces statistiques restent descriptives ; il ne s'agit ni d'un ICC résiduel, ni d'un test formel d'indépendance.
+
+### 7. Exemple de rédaction
+
+Lorsque le modèle mixte justifié demeure instable après examen du support des données et de la covariance, rapportez cette limite et précisez la quantité ciblée par l'alternative. Par exemple : « Nous avons ajusté un GLM Gamma avec un lien logarithmique pour le modèle de moyenne spécifié a priori. Pour tenir compte de la dépendance entre observations partageant un participant ou un stimulus, nous avons utilisé une covariance sandwich HC1 à deux dimensions et une inférence de Wald asymptotique. Nous rapportons le nombre de clusters dans chaque dimension, les estimations et les intervalles de confiance à 95 %. » Distinguez un éventuel GLMM d'analyse de sensibilité du GLM de travail principal.
+
+### Références
+
+- Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2011). Robust inference with multiway clustering. *Journal of Business & Economic Statistics*, 29(2), 238–249. https://doi.org/10.1198/jbes.2010.07136
+- Zeileis, A., Köll, S., & Graham, N. (2020). Various versatile variances: An object-oriented implementation of clustered covariances in R. *Journal of Statistical Software*, 95(1). https://doi.org/10.18637/jss.v095.i01
+- Structures de covariance de glmmTMB : https://glmmtmb.github.io/glmmTMB/articles/covstruct.html
+- Documentation de sandwich : https://sandwich.r-forge.r-project.org/reference/vcovCL.html

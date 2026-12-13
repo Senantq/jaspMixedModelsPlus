@@ -115,3 +115,9 @@ to report problems or suggest improvements.
 ## Credits
 
 Developed by Quentin Sénant, extending the original JASP Mixed Models module. Original JASP maintainers include František Bartoš. Original copyright and licence notices are retained.
+
+## Extended statistical documentation / Documentation statistique
+
+[English and French analysis guide](inst/help/MixedModelsGLMM.md) · [Guide en français](inst/help/MixedModelsGLMM_fr.md)
+
+The extended analysis supports cluster-robust GLM inference using one to four grouping dimensions. The French guide covers the added Plus features; original JASP documentation remains available. This is a working-mean alternative, not a numerically equivalent substitute for a mixed model.

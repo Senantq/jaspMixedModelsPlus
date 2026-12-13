@@ -24,7 +24,8 @@ Imports:
   withr,
   glmmTMB,
   car,
-  lmerTest
+  lmerTest,
+  sandwich
 Remotes:
   jasp-stats/jaspBase,
   jasp-stats/jaspGraphs,
