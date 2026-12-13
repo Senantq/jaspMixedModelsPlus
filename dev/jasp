@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
+cd "$root"
+pkg=$(awk '/^Package:/{print $2}' DESCRIPTION)
+case "$pkg" in
+ jaspRegressionPlus) default="$HOME/Desktop/JASP-Development-Diagnostics";;
+ jaspMixedModelsPlus) default="$HOME/Desktop/JASP-MixedModels-Development";;
+ *) echo "Unknown module: $pkg" >&2; exit 1;;
+esac
+workspace=${JASP_FLATPAK_WORKSPACE:-$default}
+branch=${JASP_FLATPAK_BRANCH:-beta}
+app=org.jaspstats.JASP
+case ${1:-help} in
+ install) shift; [[ $# == 0 ]]; if [[ $pkg == jaspRegressionPlus ]]; then
+   JASP_PORT="$root" JASP_FLATPAK_WORKSPACE="$workspace" bash dev/flatpak-port.sh install
+ else bash dev/mixed-install.sh "$root" "$workspace"; fi;;
+ launch) [[ -f "$workspace/library/$pkg/Description.qml" ]] || { echo 'Install first' >&2; exit 1; }; printf 'Developer path: %s\nModule: %s\n' "$workspace/library" "$pkg"; exec flatpak run --branch="$branch" "$app";;
+ build|bundle|lock) exec bash dev/distribution.sh "$1";;
+ check) git diff --check; bash -n dev/jasp; bash -n dev/distribution.sh; python3 dev/shared.py check; if [[ $pkg == jaspRegressionPlus ]]; then bash -n dev/flatpak-port.sh; else bash -n dev/mixed-install.sh; fi;;
+ test) if [[ $pkg == jaspRegressionPlus ]]; then bash dev/flatpak-port.sh test; else echo 'Mixed Models integration tests require native jaspTools; run the explicit native test command in dev/README.md.' >&2; exit 2; fi;;
+ native) shift; [[ $pkg == jaspRegressionPlus ]] || { echo 'Native launcher only available for Regression Plus' >&2; exit 2; }; exec bash dev/jasp-native "$@";;
+ shared) shift; exec python3 dev/shared.py "$@";;
+ flatpak-port) shift; [[ $pkg == jaspRegressionPlus ]] || exit 2; exec bash dev/flatpak-port.sh "$@";;
+ help) echo 'dev/jasp {install|launch|build|bundle|lock|check|test|shared|native}';;
+ *) echo 'Unknown command; see dev/jasp help' >&2; exit 2;;
+esac

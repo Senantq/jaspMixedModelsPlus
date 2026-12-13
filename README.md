@@ -1,13 +1,4 @@
-<div align="right">
-
-[![Unit Tests](https://github.com/jasp-stats/jaspMixedModels/actions/workflows/unittests.yml/badge.svg)](https://github.com/jasp-stats/jaspMixedModels/actions/workflows/unittests.yml)
-[![codecov](https://codecov.io/gh/jasp-stats/jaspMixedModels/branch/master/graph/badge.svg)](https://codecov.io/gh/jasp-stats/jaspMixedModels)
-<br>
-<b>Maintainer:</b> <a href="https://github.com/FBartos/">František Bartoš</a>
-
-</div>
-
-# The Mixed Models Module
+# Mixed Models Plus for JASP
 
 <!-- PLUS:BEGIN:BADGES -->
 [![DOI](https://zenodo.org/badge/github/1495461731.svg)](https://doi.org/10.5281/zenodo.25166027)
@@ -25,14 +16,20 @@ researchers' daily reliance on AI systems for repetitive statistical
 analyses, while promoting transparency, reproducibility and
 methodological autonomy.
 
+## Installation
+
+See the [installation guide](INSTALLATION.md) and [GitHub releases](https://github.com/Senantq/jaspMixedModelsPlus/releases). Independent precompiled bundles are in development; source archives and the Linux developer installation are currently available. Community library integration is optional.
+
 ## Overview
 
 <img src='inst/icons/MixedModels_classical.svg' width='149' height='173' align='right'/>
 
-**JASP Mixed Models module** is an add-on module for JASP that provides tools for fitting and interpreting mixed-effects models with focus on factorial designs. The Mixed Models module offers a wide range of functionalities, including frequentist and Bayesian linear and generalized mixed-effects models, random intercepts and slopes, estimation of marginal means and contrasts.
+**Mixed Models Plus** independently extends the [original JASP Mixed Models module](https://github.com/jasp-stats/jaspMixedModels) and is an add-on module for JASP that provides tools for fitting and interpreting mixed-effects models with focus on factorial designs. The Mixed Models module offers a wide range of functionalities, including frequentist and Bayesian linear and generalised mixed-effects models, random intercepts and slopes, estimation of marginal means and contrasts.
 
 
-## R Packages
+## R packages
+
+- **glmmTMB** — Additional frequentist GLMM backend, structured covariance and reduced-rank models.
 
 <img src='https://www.r-project.org/logo/Rlogo.svg' width='100' height='78' align='right'/>
 
@@ -110,3 +107,11 @@ to report problems or suggest improvements.
 - Computationally efficient model diagnostics
 - Residual dependence and predictor-specific diagnostics
 <!-- PLUS:END:DOCUMENTATION -->
+
+## Developer resources
+
+[Development guide](dev/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## Credits
+
+Developed by Quentin Sénant, extending the original JASP Mixed Models module. Original JASP maintainers include František Bartoš. Original copyright and licence notices are retained.

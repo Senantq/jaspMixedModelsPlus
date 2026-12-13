@@ -57,3 +57,7 @@ _processedLockFile.lock
 *.bak
 *.orig
 *.rej
+
+# Generated distribution artifacts
+*.JASPModule
+/bundles_build/

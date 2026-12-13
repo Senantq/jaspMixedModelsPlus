@@ -1,12 +1,12 @@
 Package: jaspMixedModelsPlus
 Type: Package
-Title: Mixed Models Module for JASP
+Title: Mixed Models Plus Module for JASP
 Version: 0.96.7
-Date: 2022-10-05
-Author: JASP Team
-Website: jasp-stats.org
-Maintainer: JASP Team <info@jasp-stats.org>
-Description: Evaluate the difference between multiple means with random effects
+Date: 2026-12-13
+Author: JASP Team and Quentin Sénant
+Website: https://github.com/Senantq/jaspMixedModelsPlus
+Maintainer: Quentin Sénant <quentin.senant@gmail.com>
+Description: Extended mixed-effects modelling, structured covariance matrices, reduced-rank estimation and statistical diagnostics.
 License: GPL (>= 2)
 Encoding: UTF-8
 Imports:
@@ -21,12 +21,12 @@ Imports:
   rstan,
   rstanarm,
   stanova,
-  withr
+  withr,
+  glmmTMB,
+  car,
+  lmerTest
 Remotes:
   jasp-stats/jaspBase,
   jasp-stats/jaspGraphs,
   bayesstuff/stanova
 RoxygenNote: 7.3.2
-Suggests:
-    glmmTMB,
-    car

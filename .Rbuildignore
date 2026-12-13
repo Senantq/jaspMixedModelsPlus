@@ -4,3 +4,7 @@
 ^\.Rproj\.user$
 ^tests/upgrades$
 ^examples$
+
+^dev$
+^\.github$
+^bundles_build$

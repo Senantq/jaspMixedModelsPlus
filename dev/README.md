@@ -1,0 +1,25 @@
+# Development of Mixed Models Plus
+
+The main Git checkout is the source of truth. No historical port or compatibility cache is required for the current Flatpak installation. Install the original JASP module first; retain the existing compatible developer library. Run from a host terminal:
+
+```sh
+bash dev/jasp install  # compile only; no statistical tests
+bash dev/jasp launch   # opens JASP; configure the displayed developer path
+bash dev/jasp check    # syntax, Git whitespace and shared-file comparison
+bash dev/jasp build    # R source archive from committed HEAD
+bash dev/jasp bundle   # experimental Linux Flatpak bundle
+```
+
+`JASP_FLATPAK_WORKSPACE` overrides the default workspace. `JASP_FLATPAK_BRANCH` defaults to beta; the existing Regression installer supports beta only. The Mixed Models installer requires the existing developer workspace and uses its private extra-library; it does not bootstrap a new machine. Close JASP before replacing an installed package. The build commands use a separate distribution directory, not the developer library.
+
+## Shared R code
+
+`ResidualDependence.R` and `conditionalDiagnostics.R` are shared verbatim with the sibling Plus checkout. `bash dev/jasp shared check` compares them. After reviewing changes, `bash dev/jasp shared push --confirm` copies from the current checkout to the sibling, refusing uncommitted changes to the destination files. Review and commit both repositories separately.
+
+## Bundle candidates
+
+Review and pin a commit of [jaspModuleTools](https://github.com/jasp-stats/jaspModuleTools). Set `JASP_MODULE_TOOLS_REF` to its full SHA. Set `JASP_TARGET_VERSION` to the intended JASP version/cellar (default `development`). The compiler uses `renv.lock`, so review and update the lock before building. `bash dev/jasp lock` produces a candidate lock in the distribution directory; it never replaces the tracked lock. Compare its versions and commit a reviewed lock before running `bundle`. Linux builds use Flatpak R and source compilation, and may need additional system libraries. Windows and macOS ARM candidates use the manually dispatched GitHub workflow. No automatic release uploads or statistical tests are performed. Validate installation on the exact target platform and JASP version before publication.
+
+## Explicit tests
+
+Native integration: in a configured R environment with jaspTools, run `Rscript --vanilla -e 'jaspTools::setPkgOption("module.dirs", normalizePath(".")); jaspTools::testAll()'`. This is not yet a unified Flatpak test runner.
