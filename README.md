@@ -9,6 +9,8 @@
 
 # The Mixed Models Module
 
+[![DOI](https://zenodo.org/badge/github/1495461731.svg)](https://doi.org/10.5281/zenodo.25166027)
+
 ## Responsible AI for sustainable research
 
 This project uses AI-assisted software development to create free,
