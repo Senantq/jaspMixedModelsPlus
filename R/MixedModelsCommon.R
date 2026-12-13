@@ -23,6 +23,13 @@
 
   .setOptions()
 
+  if (identical(type, "GLMM")) {
+    if (identical(options$mmBackend, "glmmTMB"))
+      return(.mmPlusRunTMB(jaspResults, dataset, options))
+    if (options$family %in% c("nbinom1", "nbinom2", "beta"))
+      .quitAnalysis(gettext("Select glmmTMB as the estimation engine for this family."))
+  }
+
   if (.mmReady(options, type))
     dataset <- .mmCheckData(jaspResults, dataset, options, type)
 
@@ -60,6 +67,8 @@
     if (options$randomEffectEstimate)
       .mmSummaryREEstimates(jaspResults, options, type)
 
+    if (type == "GLMM")
+      .mmFastDiagnosticOutput(jaspResults, options, type)
     # sampling diagnostics
     if (type %in% c("BLMM", "BGLMM")) {
       if (length(options$mcmcDiagnosticsHorizontal) != 0)
@@ -235,7 +244,7 @@
 
   return(TRUE)
 }
-.mmModelFormula  <- function(options, dataset, expandUncorrelated = FALSE) {
+.mmModelFormula  <- function(options, dataset, expandUncorrelated = FALSE, structuredBlock = 0L) {
 
   # fixed effects
   feTerms  <-  sapply(options[["fixedEffects"]], function(x) paste(unlist(x), collapse = "*"))
@@ -256,7 +265,10 @@
   addedRe       <- list()
   reLabels      <- character()
 
+  blockIndex <- 0L
   for (tempRe in options[["randomEffects"]]) {
+    blockIndex <- blockIndex + 1L
+    preserveBlock <- blockIndex %in% structuredBlock
 
     # unlist selected random effects
     tempVars <- sapply(tempRe[["randomComponents"]], function(x) {
@@ -286,7 +298,7 @@
     # - remove main effects that have only one level of selected variable for the random effect grouping factor (eg only between subject variables)
     # - and associated interactions
     meToRemove <- NULL
-    for (me in tempVars[!grepl("\\*", tempVars)]) {
+    if (!preserveBlock) for (me in tempVars[!grepl("\\*", tempVars)]) {
 
       tempTable <- table(dataset[, c(tempRe$value, me)])
 
@@ -304,7 +316,7 @@
     # terms check #2
     # - remove terms that have at maximum one measure across the level of variables (targeted at interactions of between subject variables)
     teToRemove <- NULL
-    for (te in tempVars) {
+    if (!preserveBlock) for (te in tempVars) {
 
       tempTerms <- unlist(strsplit(te, "\\*"))
 
@@ -338,7 +350,7 @@
     # lme4's || only removes correlations between numeric terms, a factor slope would still be estimated as
     # correlated random effects for each factor level; replacing the terms by their numeric contrast
     # columns (as in afex::mixed(expand_re = TRUE)) makes || remove all correlations
-    if (expandUncorrelated && !tempRe[["correlations"]] && length(reTerms) > 0) {
+    if (!preserveBlock && expandUncorrelated && !tempRe[["correlations"]] && length(reTerms) > 0) {
       expandedRe <- .mmExpandRETerms(reTerms, tempHasIntercept, dataset, prefix = paste0(".mmRE", length(randomEffects) + 1, "_"))
       dataset    <- cbind(dataset, expandedRe$columns)
       reTerms    <- colnames(expandedRe$columns)
@@ -523,7 +535,7 @@
     seedDependencies <- NULL
   }
 
-  dependencies <- c(.mmSwichDependencies(type), seedDependencies)
+  dependencies <- c(.mmPlusDependencies(type), seedDependencies)
   mmModel$dependOn(dependencies)
 
   # specify contrasts
@@ -662,7 +674,7 @@
   jaspResults[["ANOVAsummary"]] <- ANOVAsummary
 
   ANOVAsummary$position <- 1
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
 
   if (options$testMethod == "parametricBootstrap")
     seedDependencies <- c("seed", "setSeed")
@@ -784,7 +796,7 @@
   fitSummary <- createJaspContainer("Model summary")
   fitSummary$position <- 2
 
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
 
   if (options$testMethod == "parametricBootstrap")
     dependencies <- c(dependencies, "seed", "setSeed")
@@ -855,7 +867,7 @@
 
   REsummary$position <- 4
 
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
 
   if (options$testMethod == "parametricBootstrap")
     seedDependencies <- c("seed", "setSeed")
@@ -964,7 +976,7 @@
   REEstimatesSummary <- createJaspContainer(title = gettext("Random Effect Estimates"))
   REEstimatesSummary$position <- 5
 
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
 
   if ((type %in% c("LMM", "GLMM") && options$testMethod == "parametricBootstrap") || type %in% c("BLMM", "BGLMM"))
     seedDependencies <- c("seed", "setSeed")
@@ -1021,7 +1033,7 @@
   FEsummary <- createJaspTable(title = gettext("Fixed Effects Estimates"))
 
   FEsummary$position <- 3
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
 
   if (options$testMethod == "parametricBootstrap")
     seedDependencies <- c("seed", "setSeed")
@@ -1122,7 +1134,7 @@
   plots  <- createJaspPlot(title = gettext("Plot"), width = width, height = height)
 
   plots$position <- 6
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
 
   plots$dependOn(
     c(
@@ -1233,7 +1245,7 @@
   trace <- unlist(options$plotSeparateLines)
   plotColumns <- c("x", "y", "panel", if (length(trace)) "trace")
   plots$plotObject <- jaspGraphs::createJaspPlotRecipe(
-    fun = "jaspMixedModels:::.mmDrawModelPlot",
+    fun = "jaspMixedModelsPlus:::.mmDrawModelPlot",
     args = list(
       means = plotData$means[c(plotColumns, "lower", "upper")],
       data = plotData$data[plotColumns],
@@ -1405,7 +1417,7 @@
 
   EMMsummary$position <- 8
 
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
   if (type %in% c("GLMM", "BGLMM"))
     dependencies <- c(.mmDependenciesGLMM, "marginalMeansResponse")
 
@@ -1599,7 +1611,7 @@
   EMTresults    <- createJaspState()
 
   trendsSummary$position <- 10
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
 
   if (type %in% c("LMM", "GLMM"))
     dependenciesAdd <- c(
@@ -1777,7 +1789,7 @@
 
   EMMCsummary$position <- ifelse(what == "Means", 9, 11)
 
-  dependencies <- .mmSwichDependencies(type)
+  dependencies <- .mmPlusDependencies(type)
   if (type %in% c("GLMM", "BGLMM") && what == "Means")
     dependencies <- c(dependencies, "marginalMeansResponse")
 
@@ -2029,7 +2041,7 @@
     return()
 
   mmModel <- createJaspState()
-  mmModel$dependOn(.mmSwichDependencies(type))
+  mmModel$dependOn(.mmPlusDependencies(type))
 
   modelFormula <- .mmModelFormula(options, dataset)
 
@@ -2127,7 +2139,7 @@
 
   fitSummary <- createJaspContainer("Model summary")
   fitSummary$position <- 2
-  fitSummary$dependOn(c(.mmSwichDependencies(type), "modelSummary"))
+  fitSummary$dependOn(c(.mmPlusDependencies(type), "modelSummary"))
 
   jaspResults[["fitSummary"]] <- fitSummary
 
@@ -2195,7 +2207,7 @@
 
   REsummary <- createJaspContainer(title = gettext("Variance/Correlation Estimates"))
   REsummary$position <- 4
-  REsummary$dependOn(c(.mmSwichDependencies(type), "varianceCorrelationEstimate", "ciLevel"))
+  REsummary$dependOn(c(.mmPlusDependencies(type), "varianceCorrelationEstimate", "ciLevel"))
 
   ### keep this if we decide to change things
   #modelSummary <- rstan::summary(model$stanfit, probs = c(.5-options$ciLevel/2, .5+options$ciLevel/2))$summary
@@ -2299,7 +2311,7 @@
 
   FEsummary <- createJaspTable(title = "Fixed Effects Estimates")
   FEsummary$position <- 3
-  FEsummary$dependOn(c(.mmSwichDependencies(type), "fixedEffectEstimate", "ciLevel"))
+  FEsummary$dependOn(c(.mmPlusDependencies(type), "fixedEffectEstimate", "ciLevel"))
 
   FEsummary$addColumnInfo(name = "term",     title = "Term",           type = "string")
   FEsummary$addColumnInfo(name = "estimate", title = "Estimate",       type = "number")
@@ -2364,7 +2376,7 @@
 
   STANOVAsummary <- createJaspContainer(title = "")
   STANOVAsummary$position <- 1
-  STANOVAsummary$dependOn(c(.mmSwichDependencies(type), "ciLevel", "estimateType"))
+  STANOVAsummary$dependOn(c(.mmPlusDependencies(type), "ciLevel", "estimateType"))
 
   jaspResults[["STANOVAsummary"]] <- STANOVAsummary
 
@@ -2535,7 +2547,7 @@
 
   diagnosticPlots <- createJaspContainer(title = gettext("Sampling diagnostics"))
   diagnosticPlots$position <- 6
-  diagnosticPlots$dependOn(c(.mmSwichDependencies(type), "mcmcDiagnosticsType", "mcmcDiagnosticsHorizontal", "mcmcDiagnosticsVertical"))
+  diagnosticPlots$dependOn(c(.mmPlusDependencies(type), "mcmcDiagnosticsType", "mcmcDiagnosticsHorizontal", "mcmcDiagnosticsVertical"))
   jaspResults[["diagnosticPlots"]] <- diagnosticPlots
 
 
@@ -2577,7 +2589,7 @@
       NULL
 
     plots$plotObject <- jaspGraphs::createJaspPlotRecipe(
-      fun = "jaspMixedModels:::.mmDrawDiagnosticPlot",
+      fun = "jaspMixedModelsPlus:::.mmDrawDiagnosticPlot",
       args = list(
         plotData = plotData[[i]],
         diagnosticType = options$mcmcDiagnosticsType,

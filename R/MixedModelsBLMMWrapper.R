@@ -33,7 +33,7 @@
 #' 
 #' The prior distributions are weakly informative and should be well-behaved in parameter estimation settings. The module uses the default prior distribution settings of the rstanarm R package which defines normal(location = 0, scale = 2.5) prior distributions on scaled and centered model coefficients.
 #'
-#' @param ciLevel, Width of the credible interval. Set at 95% by default, which can be changed by the user.
+#' @param ciLevel, Width of the credible interval. Set at 95\% by default, which can be changed by the user.
 #' @param dependent, Dependent (response) variable.
 #' @param estimateType, Specifies the content of the default output table.
 #' \itemize{
@@ -46,7 +46,7 @@
 #' @param fixedVariables, Variables used as the fixed effects predictors (the model terms can be specified under Model section). These are usually the variables of primary scientific interest.
 #' @param includeIntercept, Include the intercept in the model.
 #'    Defaults to \code{TRUE}.
-#' @param marginalMeansCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
+#' @param marginalMeansCiLevel, Width of the confidence interval. Set at 95\% by default, which can be changed by the user.
 #' @param marginalMeansContrast, Creates a table for specifying contrasts based on the estimated marginal means. The first column contains row indices corresponding to the estimated marginal means output table. Columns with variable names show the levels of each variable for the respective marginal mean. Columns labeled ‘Contrast x’ are used to define contrasts. To specify a contrast between two marginal means, enter -1 and 1 in the corresponding rows. Interactions can be tested by defining differences in marginal means of one variable across levels of another.
 #'    Defaults to \code{FALSE}.
 #' @param marginalMeansSd, What should be the 'levels' of continuous variables (expressed in standard deviations) for which the estimated marginal means are computed.
@@ -71,7 +71,7 @@
 #' @param plotBackgroundColor, Color of the aggregated response variable. Several options are available.
 #' @param plotBackgroundData, The level of aggregation for the response variable. i.e., if participants are selected, the individual data points in the background are their averages across the combinations of levels of fixed effect factors selected in the Horizontal axis, Separate lines, and Separate plots.
 #' @param plotBackgroundElement, Type of background element to be used on the plots. Several options are available.
-#' @param plotCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
+#' @param plotCiLevel, Width of the confidence interval. Set at 95\% by default, which can be changed by the user.
 #' @param plotCiType, Type of standard error on which the error bars will be based. Default is 'model', which plots model-based standard errors. Several options are available.
 #' @param plotDodge, Spacing between the plotted elements (geoms).
 #' @param plotElementWidth, Width of the element.
@@ -98,7 +98,7 @@
 #'    Defaults to \code{FALSE}.
 #' @param randomEffects, The random effects organized by random effects grouping factors. By default, all of the random effects corresponding to the fixed effects are included and JASP internally checks and removes non-estimable random effects. That is, the default corresponds to the maximal random effects structure justified by the design. Unticking the boxes on the left of the variable names removes the random effect from the corresponding random effects grouping factor.
 #' @param randomVariables, Categorical variable(s) specifying clusters of observations (i.e., several observations per level of a random effects grouping factor). These are typically variables, such as participants or items, one wants to generalize over. Factors with very few levels (i.e., fewer than five or six levels) should not be used as random effects grouping factors as the number of levels determines the power of the fixed effects tests (Westfall, Kenny, & Judd, 2014). The random effects structure (i.e., random intercepts, random slopes, and correlations among random effects parameters) can be specified under Model - Random effects. The default random effects structure is the automatically determined 'maximal random effects structure justified by the design' (Barr, Levy, Scheepers, & Tily, 2013).
-#' @param trendsCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
+#' @param trendsCiLevel, Width of the confidence interval. Set at 95\% by default, which can be changed by the user.
 #' @param trendsContrast, Creates a table for specifying contrasts based on the estimated conditional slopes. The first column contains row indices corresponding to the estimated conditional slopes output table. Columns with variable names show the levels of each variable for the respective conditional slope. Columns labeled ‘Contrast x’ are used to define contrasts. To specify a contrast between two conditional slopes, enter -1 and 1 in the corresponding rows. Interactions can be tested by defining differences in conditional slopes of one variable across levels of another.
 #'    Defaults to \code{FALSE}.
 #' @param trendsSd, What should be the 'levels' of continuous variables (expressed in standard deviations) over which the conditional slopes are computed.
@@ -197,5 +197,5 @@ MixedModelsBLMM <- function(
 
    # Options not given in the call get their default from the form, which can depend on the other options.
    options <- options[names(options) %in% names(match.call())[-1L]]
-   return(jaspBase::runWrappedAnalysis("jaspMixedModels", "MixedModelsBLMM", "MixedModelsBLMM.qml", options, version, TRUE))
+   return(jaspBase::runWrappedAnalysis("jaspMixedModelsPlus", "MixedModelsBLMM", "MixedModelsBLMM.qml", options, version, TRUE))
 }

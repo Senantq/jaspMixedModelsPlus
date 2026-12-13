@@ -3,7 +3,7 @@ import JASP.Module
 
 Description
 {
-	title		: qsTr("Mixed Models")
+	title		: qsTr("Mixed Models Plus")
 	description	: qsTr("Evaluate the difference between multiple means with random effects")
 	icon		: "MixedModels_classical.svg"
 	hasWrappers	: true

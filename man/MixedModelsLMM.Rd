@@ -98,7 +98,7 @@ Defaults to \code{TRUE}.}
 \item{interceptTest, }{Specifies whether the model intercept should be tested. Available only if the likelihood ratio test or parametric bootstrap is selected in the Model Terms test.
 Defaults to \code{FALSE}.}
 
-\item{marginalMeansCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{marginalMeansCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{marginalMeansComparison, }{Value to which the estimated marginal means will be compared.
 Defaults to \code{FALSE}.}
@@ -135,7 +135,7 @@ Defaults to \code{FALSE}.}
 
 \item{plotBackgroundElement, }{Type of background element to be used on the plots. Several options are available.}
 
-\item{plotCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{plotCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{plotCiType, }{Type of standard error on which the error bars will be based. Default is 'model', which plots model-based standard errors. Several options are available.}
 
@@ -182,7 +182,7 @@ Defaults to \code{FALSE}.}
 
 \item{testMethod, }{Methods for obtaining p-values for the ANOVA summary. Note that the Kenward-Roger approximation for degrees of freedom can be very RAM and time consuming with larger datasets and complicated random effects structures. Several methods are available.}
 
-\item{trendsCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{trendsCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{trendsComparison, }{Value to which the estimated conditional slopes will be compared.
 Defaults to \code{FALSE}.}

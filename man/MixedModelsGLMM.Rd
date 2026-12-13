@@ -29,6 +29,61 @@ MixedModelsGLMM(
   marginalMeansSd = 1,
   marginalMeansTerms = list(optionKey = "variable", types = list(), value = list()),
   modelSummary = FALSE,
+  mmFastAssumptions = FALSE,
+  mmFastQQ = FALSE,
+  mmFastResidualFitted = FALSE,
+  mmFastPITHist = FALSE,
+  mmFastCalibration = FALSE,
+  mmFastMaxPoints = 4000,
+  mmFastSeed = 42,
+  mmTmbGroupCovariances = list(),
+  mmFastPredictors = FALSE,
+  mmFastDependence = FALSE,
+  mmFastOrderMode = "none",
+  mmFastOrderVariable = "",
+  mmFastMaxLag = 10,
+  mmBackend = "lme4",
+  mmTmbContrast = "sum",
+  mmTmbZI = "none",
+  mmTmbDisp = "constant",
+  mmTmbOptimizer = "nlminb",
+  mmTmbCovariance = "original",
+  mmTmbCovBlock = 1,
+  mmTmbRankCriterion = "BIC",
+  mmTmbRank = 1,
+  mmTmbZIModelTerms = list(optionKey = "components", types = list(), value = list()),
+  mmTmbDispModelTerms = list(optionKey = "components", types = list(), value = list()),
+  mmTmbZIIntercept = TRUE,
+  mmTmbDispIntercept = TRUE,
+  mmTmbRankCandidates = "all",
+  mmTmbRankValues = "1",
+  mmTmbFolds = 5,
+  mmTmbCVMode = "newGroups",
+  mmTmbRankSeed = 42,
+  mmTmbStarts = 1,
+  mmTmbStart = "default",
+  mmTmbJitter = 0,
+  mmTmbIterations = 1000,
+  mmTmbThreads = 1,
+  mmTmbZITerms = "",
+  mmTmbDispTerms = "",
+  mmTmbEmmComponent = "cond",
+  mmTmbEmmPlot = FALSE,
+  mmTmbNested = "none",
+  mmTmbBootSamples = 199,
+  mmTmbBootSeed = 42,
+  mmTmbWald = "3",
+  mmTmbShowRE = FALSE,
+  mmFastAll = FALSE,
+  mmFastVIF = FALSE,
+  mmFastVariance = FALSE,
+  mmFastInfluence = FALSE,
+  mmFastREQQ = FALSE,
+  mmFastPredictive = FALSE,
+  mmFastDispersion = FALSE,
+  mmFastResidualScale = "auto",
+  mmFastSimulate = FALSE,
+  mmFastNSim = 100,
   plotBackgroundColor = "darkgrey",
   plotBackgroundData = list(types = list(), value = list()),
   plotBackgroundElement = "jitter",
@@ -75,6 +130,16 @@ MixedModelsGLMM(
 )
 }
 \arguments{
+\item{mmTmbGroupCovariances, mmFastPredictors, mmFastDependence, mmFastOrderMode, mmFastOrderVariable, mmFastMaxLag}{Covariance by grouping factor, residual plots by predictor and descriptive within-group dependence with optional observation order.}
+
+\item{mmTmbZIModelTerms, mmTmbDispModelTerms, mmTmbZIIntercept, mmTmbDispIntercept, mmTmbRankCandidates, mmTmbRankValues}{Component terms and intercept settings; exhaustive or custom rank candidates.}
+
+\item{mmTmbCovariance, mmTmbCovBlock, mmTmbRankCriterion, mmTmbRank, mmTmbFolds, mmTmbCVMode, mmTmbRankSeed, mmTmbStarts, mmTmbStart, mmTmbJitter, mmTmbIterations, mmTmbThreads, mmTmbZITerms, mmTmbDispTerms, mmTmbEmmComponent, mmTmbEmmPlot, mmTmbNested, mmTmbBootSamples, mmTmbBootSeed}{Covariance block, automatic rank selection, optimisers, component formulas and post-estimation controls.}
+
+\item{mmBackend, mmTmbContrast, mmTmbZI, mmTmbDisp, mmTmbOptimizer, mmTmbWald, mmTmbShowRE, mmFastAll, mmFastVIF, mmFastVariance, mmFastInfluence, mmFastREQQ, mmFastPredictive, mmFastDispersion, mmFastResidualScale, mmFastSimulate, mmFastNSim}{Estimation engine, glmmTMB components, and optimised conditional diagnostic controls.}
+
+\item{mmFastAssumptions, mmFastQQ, mmFastResidualFitted, mmFastPITHist, mmFastCalibration, mmFastMaxPoints, mmFastSeed}{Analytical conditional diagnostic options; point cap and randomisation seed.}
+
 \item{bootstrapSamples, }{Number of samples to be used for the parametric bootstrap.}
 
 \item{dependent, }{Dependent (response) variable.}
@@ -114,7 +179,7 @@ Defaults to \code{FALSE}.}
   \item \code{"inverse"}
 }}
 
-\item{marginalMeansCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{marginalMeansCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{marginalMeansComparison, }{Value to which the estimated marginal means will be compared.
 Defaults to \code{FALSE}.}
@@ -149,7 +214,7 @@ Defaults to \code{FALSE}.}
 
 \item{plotBackgroundElement, }{Type of background element to be used on the plots. Several options are available.}
 
-\item{plotCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{plotCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{plotCiType, }{Type of standard error on which the error bars will be based. Default is 'model', which plots model-based standard errors. Several options are available.}
 
@@ -196,7 +261,7 @@ Defaults to \code{FALSE}.}
 
 \item{testMethod, }{Methods for obtaining p-values for the ANOVA summary. Note that the Kenward-Roger approximation for degrees of freedom can be very RAM and time consuming with larger datasets and complicated random effects structures. Several methods are available.}
 
-\item{trendsCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{trendsCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{trendsComparison, }{Value to which the estimated conditional slopes will be compared.
 Defaults to \code{FALSE}.}

@@ -74,7 +74,7 @@ MixedModelsBGLMM(
 )
 }
 \arguments{
-\item{ciLevel, }{Width of the credible interval. Set at 95% by default, which can be changed by the user.}
+\item{ciLevel, }{Width of the credible interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{dependent, }{Dependent (response) variable.}
 
@@ -110,7 +110,7 @@ Defaults to \code{TRUE}.}
   \item \code{"inverse"}
 }}
 
-\item{marginalMeansCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{marginalMeansCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{marginalMeansContrast, }{Creates a table for specifying contrasts based on the estimated marginal means. The first column contains row indices corresponding to the estimated marginal means output table. Columns with variable names show the levels of each variable for the respective marginal mean. Columns labeled ‘Contrast x’ are used to define contrasts. To specify a contrast between two marginal means, enter -1 and 1 in the corresponding rows. Interactions can be tested by defining differences in marginal means of one variable across levels of another.
 Defaults to \code{FALSE}.}
@@ -154,7 +154,7 @@ Defaults to \code{FALSE}.}
 
 \item{plotBackgroundElement, }{Type of background element to be used on the plots. Several options are available.}
 
-\item{plotCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{plotCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{plotCiType, }{Type of standard error on which the error bars will be based. Default is 'model', which plots model-based standard errors. Several options are available.}
 
@@ -199,7 +199,7 @@ Defaults to \code{FALSE}.}
 
 \item{randomVariables, }{Categorical variable(s) specifying clusters of observations (i.e., several observations per level of a random effects grouping factor). These are typically variables, such as participants or items, one wants to generalize over. Factors with very few levels (i.e., fewer than five or six levels) should not be used as random effects grouping factors as the number of levels determines the power of the fixed effects tests (Westfall, Kenny, & Judd, 2014). The random effects structure (i.e., random intercepts, random slopes, and correlations among random effects parameters) can be specified under Model - Random effects. The default random effects structure is the automatically determined 'maximal random effects structure justified by the design' (Barr, Levy, Scheepers, & Tily, 2013).}
 
-\item{trendsCiLevel, }{Width of the confidence interval. Set at 95% by default, which can be changed by the user.}
+\item{trendsCiLevel, }{Width of the confidence interval. Set at 95\% by default, which can be changed by the user.}
 
 \item{trendsContrast, }{Creates a table for specifying contrasts based on the estimated conditional slopes. The first column contains row indices corresponding to the estimated conditional slopes output table. Columns with variable names show the levels of each variable for the respective conditional slope. Columns labeled ‘Contrast x’ are used to define contrasts. To specify a contrast between two conditional slopes, enter -1 and 1 in the corresponding rows. Interactions can be tested by defining differences in conditional slopes of one variable across levels of another.
 Defaults to \code{FALSE}.}

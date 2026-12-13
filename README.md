@@ -9,6 +9,14 @@
 
 # The Mixed Models Module
 
+## Responsible AI for sustainable research
+
+This project uses AI-assisted software development to create free,
+open-source and reusable statistical tools. Its aim is to reduce
+researchers' daily reliance on AI systems for repetitive statistical
+analyses, while promoting transparency, reproducibility and
+methodological autonomy.
+
 ## Overview
 
 <img src='inst/icons/MixedModels_classical.svg' width='149' height='173' align='right'/>

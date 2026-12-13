@@ -30,6 +30,11 @@
 #' 
 #' The analysis uses a long data format.
 #'
+#' @param mmTmbGroupCovariances, mmFastPredictors, mmFastDependence, mmFastOrderMode, mmFastOrderVariable, mmFastMaxLag Covariance by grouping factor, residual plots by predictor and descriptive within-group dependence with optional observation order.
+#' @param mmTmbZIModelTerms,mmTmbDispModelTerms,mmTmbZIIntercept,mmTmbDispIntercept,mmTmbRankCandidates,mmTmbRankValues Drag-and-drop component terms and intercept settings; exhaustive or custom rank candidates.
+#' @param mmTmbCovariance,mmTmbCovBlock,mmTmbRankCriterion,mmTmbRank,mmTmbFolds,mmTmbCVMode,mmTmbRankSeed,mmTmbStarts,mmTmbStart,mmTmbJitter,mmTmbIterations,mmTmbThreads,mmTmbZITerms,mmTmbDispTerms,mmTmbEmmComponent,mmTmbEmmPlot,mmTmbNested,mmTmbBootSamples,mmTmbBootSeed Covariance block, automatic rank selection, optimisers, component formulas, and glmmTMB post-estimation options.
+#' @param mmBackend,mmTmbContrast,mmTmbZI,mmTmbDisp,mmTmbOptimizer,mmTmbWald,mmTmbShowRE,mmFastAll,mmFastVIF,mmFastVariance,mmFastInfluence,mmFastREQQ,mmFastPredictive,mmFastDispersion,mmFastResidualScale,mmFastSimulate,mmFastNSim Estimation engine, glmmTMB components, and optimised conditional diagnostic controls.
+#' @param mmFastAssumptions,mmFastQQ,mmFastResidualFitted,mmFastPITHist,mmFastCalibration,mmFastMaxPoints,mmFastSeed Analytical conditional diagnostic options; point cap and randomisation seed.
 #' @param bootstrapSamples, Number of samples to be used for the parametric bootstrap.
 #' @param dependent, Dependent (response) variable.
 #' @param dependentAggregation, Number of trials, only applicable if the Binomial (aggregated) family is selected.
@@ -58,7 +63,7 @@
 #'   \item \code{"sqrt"}
 #'   \item \code{"inverse"}
 #' }
-#' @param marginalMeansCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
+#' @param marginalMeansCiLevel, Width of the confidence interval. Set at 95\% by default, which can be changed by the user.
 #' @param marginalMeansComparison, Value to which the estimated marginal means will be compared.
 #'    Defaults to \code{FALSE}.
 #' @param marginalMeansContrast, Creates a table for specifying contrasts based on the estimated marginal means. The first column contains row indices corresponding to the estimated marginal means output table. Columns with variable names show the levels of each variable for the respective marginal mean. Columns labeled ‘Contrast x’ are used to define contrasts. To specify a contrast between two marginal means, enter -1 and 1 in the corresponding rows. Interactions can be tested by defining differences in marginal means of one variable across levels of another.
@@ -82,7 +87,7 @@
 #' @param plotBackgroundColor, Color of the aggregated response variable. Several options are available.
 #' @param plotBackgroundData, The level of aggregation for the response variable. i.e., if participants are selected, the individual data points in the background are their averages across the combinations of levels of fixed effect factors selected in the Horizontal axis, Separate lines, and Separate plots.
 #' @param plotBackgroundElement, Type of background element to be used on the plots. Several options are available.
-#' @param plotCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
+#' @param plotCiLevel, Width of the confidence interval. Set at 95\% by default, which can be changed by the user.
 #' @param plotCiType, Type of standard error on which the error bars will be based. Default is 'model', which plots model-based standard errors. Several options are available.
 #' @param plotDodge, Spacing between the plotted elements (geoms).
 #' @param plotElementWidth, Width of the element.
@@ -110,7 +115,7 @@
 #' @param randomEffects, The random effects organized by random effects grouping factors. By default, all of the random effects corresponding to the fixed effects are included and JASP internally checks and removes non-estimable random effects. That is, the default corresponds to the maximal random effects structure justified by the design. Unticking the boxes on the left of the variable names removes the random effect from the corresponding random effects grouping factor.
 #' @param randomVariables, Categorical variable(s) specifying clusters of observations (i.e., several observations per level of a random effects grouping factor). These are typically variables, such as participants or items, one wants to generalize over. Factors with very few levels (i.e., fewer than five or six levels) should not be used as random effects grouping factors as the number of levels determines the power of the fixed effects tests (Westfall, Kenny, & Judd, 2014). The random effects structure (i.e., random intercepts, random slopes, and correlations among random effects parameters) can be specified under Model - Random effects. The default random effects structure is the automatically determined 'maximal random effects structure justified by the design' (Barr, Levy, Scheepers, & Tily, 2013).
 #' @param testMethod, Methods for obtaining p-values for the ANOVA summary. Note that the Kenward-Roger approximation for degrees of freedom can be very RAM and time consuming with larger datasets and complicated random effects structures. Several methods are available.
-#' @param trendsCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
+#' @param trendsCiLevel, Width of the confidence interval. Set at 95\% by default, which can be changed by the user.
 #' @param trendsComparison, Value to which the estimated conditional slopes will be compared.
 #'    Defaults to \code{FALSE}.
 #' @param trendsContrast, Creates a table for specifying contrasts based on the estimated conditional slopes. The first column contains row indices corresponding to the estimated conditional slopes output table. Columns with variable names show the levels of each variable for the respective conditional slope. Columns labeled ‘Contrast x’ are used to define contrasts. To specify a contrast between two conditional slopes, enter -1 and 1 in the corresponding rows. Interactions can be tested by defining differences in conditional slopes of one variable across levels of another.
@@ -164,6 +169,61 @@ MixedModelsGLMM <- function(
           marginalMeansSd = 1,
           marginalMeansTerms = list(optionKey = "variable", types = list(), value = list()),
           modelSummary = FALSE,
+          mmFastAssumptions = FALSE,
+          mmFastQQ = FALSE,
+          mmFastResidualFitted = FALSE,
+          mmFastPITHist = FALSE,
+          mmFastCalibration = FALSE,
+          mmFastMaxPoints = 4000,
+          mmFastSeed = 42,
+          mmTmbGroupCovariances = list(),
+          mmFastPredictors = FALSE,
+          mmFastDependence = FALSE,
+          mmFastOrderMode = "none",
+          mmFastOrderVariable = "",
+          mmFastMaxLag = 10,
+          mmBackend = "lme4",
+          mmTmbContrast = "sum",
+          mmTmbZI = "none",
+          mmTmbDisp = "constant",
+          mmTmbOptimizer = "nlminb",
+          mmTmbCovariance = "original",
+          mmTmbCovBlock = 1,
+          mmTmbRankCriterion = "BIC",
+          mmTmbRank = 1,
+          mmTmbZIModelTerms = list(optionKey = "components", types = list(), value = list()),
+          mmTmbDispModelTerms = list(optionKey = "components", types = list(), value = list()),
+          mmTmbZIIntercept = TRUE,
+          mmTmbDispIntercept = TRUE,
+          mmTmbRankCandidates = "all",
+          mmTmbRankValues = "1",
+          mmTmbFolds = 5,
+          mmTmbCVMode = "newGroups",
+          mmTmbRankSeed = 42,
+          mmTmbStarts = 1,
+          mmTmbStart = "default",
+          mmTmbJitter = 0,
+          mmTmbIterations = 1000,
+          mmTmbThreads = 1,
+          mmTmbZITerms = "",
+          mmTmbDispTerms = "",
+          mmTmbEmmComponent = "cond",
+          mmTmbEmmPlot = FALSE,
+          mmTmbNested = "none",
+          mmTmbBootSamples = 199,
+          mmTmbBootSeed = 42,
+          mmTmbWald = "3",
+          mmTmbShowRE = FALSE,
+          mmFastAll = FALSE,
+          mmFastVIF = FALSE,
+          mmFastVariance = FALSE,
+          mmFastInfluence = FALSE,
+          mmFastREQQ = FALSE,
+          mmFastPredictive = FALSE,
+          mmFastDispersion = FALSE,
+          mmFastResidualScale = "auto",
+          mmFastSimulate = FALSE,
+          mmFastNSim = 100,
           plotBackgroundColor = "darkgrey",
           plotBackgroundData = list(types = list(), value = list()),
           plotBackgroundElement = "jitter",
@@ -228,11 +288,11 @@ MixedModelsGLMM <- function(
       }
       options$formula <- jaspBase::jaspFormula(formula, data)
    }
-   optionsWithFormula <- c("contrasts", "dependent", "dependentAggregation", "factorContrast", "family", "fixedEffects", "fixedVariables", "marginalMeansPAdjustment", "marginalMeansTerms", "plotBackgroundColor", "plotBackgroundData", "plotBackgroundElement", "plotCiType", "plotHorizontalAxis", "plotLegendPosition", "plotSeparateLines", "plotSeparatePlots", "plotTheme", "randomEffects", "randomVariables", "testMethod", "trendsContrasts", "trendsPAdjustment", "trendsTrendVariable", "trendsVariables")
+   optionsWithFormula <- c("contrasts", "dependent", "dependentAggregation", "factorContrast", "family", "fixedEffects", "fixedVariables", "marginalMeansPAdjustment", "marginalMeansTerms", "plotBackgroundColor", "plotBackgroundData", "plotBackgroundElement", "plotCiType", "plotHorizontalAxis", "plotLegendPosition", "plotSeparateLines", "plotSeparatePlots", "plotTheme", "randomEffects", "randomVariables", "testMethod", "trendsContrasts", "trendsPAdjustment", "trendsTrendVariable", "trendsVariables", "mmTmbZIModelTerms", "mmTmbDispModelTerms")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 
    # Options not given in the call get their default from the form, which can depend on the other options.
    options <- options[names(options) %in% names(match.call())[-1L]]
-   return(jaspBase::runWrappedAnalysis("jaspMixedModels", "MixedModelsGLMM", "MixedModelsGLMM.qml", options, version, TRUE))
+   return(jaspBase::runWrappedAnalysis("jaspMixedModelsPlus", "MixedModelsGLMM", "MixedModelsGLMM.qml", options, version, TRUE))
 }

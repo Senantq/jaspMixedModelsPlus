@@ -1,7 +1,7 @@
-Package: jaspMixedModels
+Package: jaspMixedModelsPlus
 Type: Package
 Title: Mixed Models Module for JASP
-Version: 0.96.4
+Version: 0.96.7
 Date: 2022-10-05
 Author: JASP Team
 Website: jasp-stats.org
@@ -27,3 +27,6 @@ Remotes:
   jasp-stats/jaspGraphs,
   bayesstuff/stanova
 RoxygenNote: 7.3.2
+Suggests:
+    glmmTMB,
+    car
