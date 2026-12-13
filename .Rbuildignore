@@ -8,3 +8,4 @@
 ^dev$
 ^\.github$
 ^bundles_build$
+^tests$
