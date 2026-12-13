@@ -51,3 +51,9 @@ Thumbs.db
 # some local files
 do-not-share
 _processedLockFile.lock
+
+# Local development backups
+*.before-*
+*.bak
+*.orig
+*.rej

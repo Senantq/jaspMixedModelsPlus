@@ -16,3 +16,5 @@ keywords:
   - "GLLVM"
   - "reduced rank"
   - "mixed-effects models"
+license: "GPL-2.0-or-later"
+repository-code: "https://github.com/Senantq/jaspMixedModelsPlus"

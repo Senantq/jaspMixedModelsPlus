@@ -19,5 +19,6 @@
   ],
   "version": "0.96.7",
   "language": "eng",
-  "access_right": "open"
+  "access_right": "open",
+  "license": "GPL-2.0-or-later"
 }
