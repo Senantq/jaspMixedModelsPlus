@@ -88,3 +88,25 @@ validations and bug reports are welcome.
 Please use the [GitHub issue tracker](https://github.com/Senantq/jaspMixedModelsPlus/issues)
 to report problems or suggest improvements.
 <!-- PLUS:END:CONTRIBUTIONS -->
+
+
+<!-- PLUS:BEGIN:DOCUMENTATION -->
+## Documentation
+
+- [Installation guide](INSTALLATION.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing and independent validation](CONTRIBUTING.md)
+- [Statistical documentation](inst/help/)
+- [Downloads and releases](https://github.com/Senantq/jaspMixedModelsPlus/releases)
+
+### Main additional features
+
+- glmmTMB estimation backend
+- Structured random-effect covariance matrices
+- Reduced-rank covariance estimation
+- Automatic rank selection using AIC, BIC or cross-validation
+- Configurable numerical optimisation
+- Zero-inflation and dispersion models
+- Computationally efficient model diagnostics
+- Residual dependence and predictor-specific diagnostics
+<!-- PLUS:END:DOCUMENTATION -->
