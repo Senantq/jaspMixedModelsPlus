@@ -68,11 +68,68 @@ jobs:
           message("R version: ", getRversion())
           message("Architecture: ", R.version$arch)
 
-          jaspModuleTools::compile(root, workdir=work, resultdir=result,
-            buildforJaspVersion=Sys.getenv('TARGET_VERSION'),
-            repoName=Sys.getenv('TARGET_VERSION'),
-            useJASPRemoteCellar=FALSE,
-            bundleAll=TRUE)
+          # Retrieve the exact locked rstan source archive.
+          lockpath <- file.path(root, "renv.lock")
+          lock <- renv::lockfile_read(lockpath)
+          version <- lock$Packages$rstan$Version
+          stopifnot(length(version) == 1L)
+
+          cellar <- tempfile("jasp-cellar-")
+          dir.create(cellar)
+
+          filename <- paste0("rstan_", version, ".tar.gz")
+          archive <- file.path(cellar, filename)
+
+          urls <- c(
+            paste0("https://cran.r-project.org/src/contrib/", filename),
+            paste0("https://cran.r-project.org/src/contrib/Archive/rstan/", filename)
+          )
+
+          downloaded <- FALSE
+          for (url in urls) {
+            unlink(archive)
+            status <- tryCatch(
+              download.file(url, archive, mode="wb"),
+              error=function(e) 1L
+            )
+            if (identical(as.integer(status), 0L) && file.exists(archive)) {
+              downloaded <- TRUE
+              break
+            }
+          }
+          stopifnot(downloaded)
+
+          # Verify the archive identity and version.
+          untar(archive, files="rstan/DESCRIPTION", exdir=cellar)
+          desc <- read.dcf(file.path(cellar, "rstan", "DESCRIPTION"))
+          stopifnot(
+            desc[1, "Package"] == "rstan",
+            desc[1, "Version"] == version
+          )
+
+          Sys.setenv(RENV_PATHS_CELLAR=cellar)
+
+          # Use an explicit local source during this build only.
+          backup <- tempfile("original-lock-")
+          stopifnot(file.copy(lockpath, backup))
+
+          lock$Packages$rstan$Path <- normalizePath(
+            archive, winslash="/", mustWork=TRUE
+          )
+
+          message("Using locked rstan source: ", archive)
+
+          tryCatch({
+            renv::lockfile_write(lock, lockpath)
+
+            jaspModuleTools::compile(root, workdir=work, resultdir=result,
+              buildforJaspVersion=Sys.getenv('TARGET_VERSION'),
+              repoName=Sys.getenv('TARGET_VERSION'),
+              useJASPRemoteCellar=FALSE,
+              bundleAll=TRUE)
+          }, finally={
+            stopifnot(file.copy(backup, lockpath, overwrite=TRUE))
+          })
           files <- list.files(result, pattern='[.]JASPModule$', recursive=TRUE, full.names=TRUE)
           stopifnot(length(files)>0L)
           out <- file.path(root,'bundles_build'); dir.create(out)
