@@ -121,3 +121,11 @@ Developed by Quentin Sénant, extending the original JASP Mixed Models module. O
 [English and French analysis guide](inst/help/MixedModelsGLMM.md) · [Guide en français](inst/help/MixedModelsGLMM_fr.md)
 
 The extended analysis supports cluster-robust GLM inference using one to four grouping dimensions. The French guide covers the added Plus features; original JASP documentation remains available. This is a working-mean alternative, not a numerically equivalent substitute for a mixed model.
+
+### GLMM effect measures (unreleased)
+
+Optional conditional mean ratios, odds ratios, unstandardised differences and reference-grid response-scale slopes, with asymptotic confidence intervals. The working GLM uses cluster-robust covariance. See the bilingual analysis help for estimands and limitations.
+
+### GLMM relative effects (unreleased)
+
+Percentage changes and confidence limits for log-link coefficients, positive reference-grid mean ratios, and optional observed-profile comparisons and finite predictor shifts. Mixed-model predictions hold random effects at zero; all effects refer to the conditional component. See the bilingual analysis help.

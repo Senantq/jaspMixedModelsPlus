@@ -553,6 +553,20 @@ Form {
     }
 	MM.MixedModelsPlots { visible: !form.useTmb && !form.useClusterRobust; enabled: visible }
 
+    Section {
+        title: qsTr("Effect sizes and response-scale effects")
+        expanded: false
+        info: qsTr("Conditional effect measures and reference-grid effects. Inference uses the fitted covariance (cluster-robust for the working GLM). Random effects are set to zero for response-scale means and slopes; these are not sample-average or population-integrated effects.")
+        CheckBox { name: "mmEffectCoefficients"; label: qsTr("Coefficient effect measures (mean ratios, odds ratios, differences)") }
+        CheckBox { name: "mmEffectDifferences"; label: qsTr("Pairwise differences, ratios and relative changes on the response scale"); info: qsTr("Select the reference-grid variables in Estimated marginal means. Uses the conditional mean, excluding the separate zero component.") }
+        CheckBox { name: "mmEffectSlopes"; label: qsTr("Local slopes on the response scale"); info: qsTr("Select a numeric predictor in Estimated trends/conditional slopes. Computes a derivative of the conditional mean on the response scale.") }
+        CheckBox { name: "mmEffectObserved"; label: qsTr("Relative changes averaged over observed profiles (factors)"); info: qsTr("Select factors in Estimated marginal means. Each factor is varied separately, retaining the observed values of other predictors. Reports the ratio of average means and the average of profile ratios.") }
+        CheckBox { id: mmEffectFiniteRelative; name: "mmEffectFinite"; label: qsTr("Relative change for a finite predictor shift"); info: qsTr("Select one numeric predictor in Estimated trends/conditional slopes. Compares x + step with x on the observed profiles, and mean(x) + step with mean(x) on the reference grid.")
+            DoubleField { name: "mmEffectStep"; label: qsTr("Increase (original units)"); defaultValue: 1; min: 0.000001; max: 1000000000; decimals: 6; enabled: mmEffectFiniteRelative.checked }
+        }
+        CIField { name: "mmEffectCI"; label: qsTr("Confidence interval") }
+    }
+
 	Section
 	{
 		title:		qsTr("Estimated marginal means")

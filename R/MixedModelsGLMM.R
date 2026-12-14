@@ -19,6 +19,7 @@ MixedModelsGLMMInternal   <-
   function(jaspResults, dataset, options, state = NULL) {
 
     .mmRunAnalysis(jaspResults, dataset, options, "GLMM")
+    .mmEffectOutput(jaspResults, options)
     
     return()
   }

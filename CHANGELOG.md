@@ -19,3 +19,11 @@ Initial archived public release of the extended module.
 - English and French documentation of the extended analysis and its limitations.
 - Shared statistical covariance implementation and automatic full-CPU compilation resources.
 - Existing analyses retain their default estimation method. Candidate bundles require platform and inference verification before release.
+
+### Unreleased: effect measures
+
+- Optional coefficient effect measures, response-scale pairwise differences and reference-grid slopes for the three frequentist engines; no new dependencies or refits.
+
+### Unreleased: relative effects
+
+- Report relative change (%) and confidence limits for log-link coefficients and positive response mean ratios. Add optional finite shifts and observed-profile factor contrasts, with two distinct averaging estimands and delta-method confidence intervals.

@@ -34,6 +34,8 @@
 #' @param mmTmbZIModelTerms,mmTmbDispModelTerms,mmTmbZIIntercept,mmTmbDispIntercept,mmTmbRankCandidates,mmTmbRankValues Drag-and-drop component terms and intercept settings; exhaustive or custom rank candidates.
 #' @param mmTmbCovariance,mmTmbCovBlock,mmTmbRankCriterion,mmTmbRank,mmTmbFolds,mmTmbCVMode,mmTmbRankSeed,mmTmbStarts,mmTmbStart,mmTmbJitter,mmTmbIterations,mmTmbThreads,mmTmbZITerms,mmTmbDispTerms,mmTmbEmmComponent,mmTmbEmmPlot,mmTmbNested,mmTmbBootSamples,mmTmbBootSeed Covariance block, automatic rank selection, optimisers, component formulas, and glmmTMB post-estimation options.
 #' @param mmBackend,mmTmbContrast,mmTmbZI,mmTmbDisp,mmTmbOptimizer,mmTmbWald,mmTmbShowRE,mmFastAll,mmFastVIF,mmFastVariance,mmFastInfluence,mmFastREQQ,mmFastPredictive,mmFastDispersion,mmFastResidualScale,mmFastSimulate,mmFastNSim Estimation engine, glmmTMB components, and optimised conditional diagnostic controls.
+#' @param mmEffectCoefficients,mmEffectDifferences,mmEffectSlopes,mmEffectCI Optional coefficient measures, reference-grid response differences and slopes, and confidence level.
+#' @param mmEffectObserved,mmEffectFinite,mmEffectStep Optional observed-profile factor comparisons, finite predictor shifts, and positive shift in original units.
 #' @param mmRobustContrast,mmRobustCI Factor coding and coefficient confidence level in the cluster-robust GLM.
 #' @param mmFastAssumptions,mmFastQQ,mmFastResidualFitted,mmFastPITHist,mmFastCalibration,mmFastMaxPoints,mmFastSeed Analytical conditional diagnostic options; point cap and randomisation seed.
 #' @param bootstrapSamples, Number of samples to be used for the parametric bootstrap.
@@ -184,6 +186,13 @@ MixedModelsGLMM <- function(
           mmFastOrderVariable = "",
           mmFastMaxLag = 10,
           mmBackend = "lme4",
+          mmEffectCoefficients = FALSE,
+          mmEffectDifferences = FALSE,
+          mmEffectSlopes = FALSE,
+          mmEffectCI = 0.95,
+          mmEffectObserved = FALSE,
+          mmEffectFinite = FALSE,
+          mmEffectStep = 1,
           mmRobustContrast = "sum",
           mmRobustCI = 0.95,
           mmTmbContrast = "sum",

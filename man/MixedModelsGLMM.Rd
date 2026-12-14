@@ -43,6 +43,13 @@ MixedModelsGLMM(
   mmFastOrderVariable = "",
   mmFastMaxLag = 10,
   mmBackend = "lme4",
+  mmEffectCoefficients = FALSE,
+  mmEffectDifferences = FALSE,
+  mmEffectSlopes = FALSE,
+  mmEffectCI = 0.95,
+  mmEffectObserved = FALSE,
+  mmEffectFinite = FALSE,
+  mmEffectStep = 1,
   mmRobustContrast = "sum",
   mmRobustCI = 0.95,
   mmTmbContrast = "sum",
@@ -137,6 +144,10 @@ MixedModelsGLMM(
 \item{mmTmbZIModelTerms, mmTmbDispModelTerms, mmTmbZIIntercept, mmTmbDispIntercept, mmTmbRankCandidates, mmTmbRankValues}{Component terms and intercept settings; exhaustive or custom rank candidates.}
 
 \item{mmTmbCovariance, mmTmbCovBlock, mmTmbRankCriterion, mmTmbRank, mmTmbFolds, mmTmbCVMode, mmTmbRankSeed, mmTmbStarts, mmTmbStart, mmTmbJitter, mmTmbIterations, mmTmbThreads, mmTmbZITerms, mmTmbDispTerms, mmTmbEmmComponent, mmTmbEmmPlot, mmTmbNested, mmTmbBootSamples, mmTmbBootSeed}{Covariance block, automatic rank selection, optimisers, component formulas and post-estimation controls.}
+
+\item{mmEffectCoefficients, mmEffectDifferences, mmEffectSlopes, mmEffectCI}{Optional coefficient measures, reference-grid response differences and slopes, and confidence level.}
+
+\item{mmEffectObserved, mmEffectFinite, mmEffectStep}{Optional observed-profile factor comparisons, finite predictor shifts, and positive shift in original units.}
 
 \item{mmRobustContrast, mmRobustCI}{Factor coding and coefficient confidence level in the cluster-robust GLM.}
 
